@@ -831,12 +831,44 @@ body.laser #laser{display:block}
 .mob #nav button{font-size:1.3rem;padding:.6rem 1.4rem}
 .mob #bl{display:none}.mob #help{bottom:auto;top:3rem}
 .mob .goal p,.mob .lead,.mob .lead2{font-size:1.3rem}
-.mob section{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}#modes{position:fixed;top:.7rem;right:1rem;z-index:2100;display:flex;gap:6px}#modes a{white-space:nowrap;font:600 13px/1 "Microsoft JhengHei","PingFang TC",sans-serif;color:#fff;background:rgba(20,61,89,.88);text-decoration:none;padding:8px 12px;border-radius:16px}#modes a:hover{background:#2a7f8f}#nav{top:auto!important;bottom:.8rem!important;opacity:.35}.mob #modes{top:auto;bottom:calc(4.4rem + env(safe-area-inset-bottom));left:0;right:0;justify-content:center;width:auto}.mob #modes a{font-size:14px;padding:9px 14px;background:#143d59}.mob .cv-foot{padding-bottom:9rem!important}</style></head><body>
+.mob section{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}#modes{position:fixed;top:.7rem;right:1rem;z-index:2100;display:flex;gap:6px}#modes a{white-space:nowrap;font:600 13px/1 "Microsoft JhengHei","PingFang TC",sans-serif;color:#fff;background:rgba(20,61,89,.88);text-decoration:none;padding:8px 12px;border-radius:16px}#modes a:hover{background:#2a7f8f}#nav{top:auto!important;bottom:.8rem!important;opacity:.35}.mob #modes{top:auto;bottom:calc(4.4rem + env(safe-area-inset-bottom));left:0;right:0;justify-content:center;width:auto}.mob #modes a{font-size:14px;padding:9px 14px;background:#143d59}.mob .cv-foot{padding-bottom:9rem!important}
+.cv2{padding:0!important;background:radial-gradient(120% 90% at 0% 0%,#1d5470 0%,#143d59 45%,#0d2a3e 100%)!important;overflow:hidden}
+.cv2 .cv-txt{position:absolute;left:0;top:0;width:47rem;padding:5.2rem 3rem 0 5.5rem}
+.cv2 .kick{font-size:1.1rem;letter-spacing:.08em;color:#8fc3cf;margin-bottom:1.2rem}
+.cv2 h1{font-size:3.1rem;line-height:1.3}.cv2 h1 span{color:#ffffff;display:inline-block;margin-top:.6rem;font-size:2.7rem;color:#d7ebf0}
+.cv2 .sub{font-size:1.45rem;margin-top:1.6rem}
+.cv-tags{display:flex;gap:.8rem;margin-top:2rem}.cv-tags span{font-size:1.15rem;font-weight:700;padding:.45rem 1.3rem;border-radius:2rem;color:#fff}
+.tg1{background:#2e7d4a}.tg2{background:#2a7f8f}.tg3{background:#b9852a}
+.cv2 .cv-foot{left:0;right:auto;width:49rem;height:auto;background:rgba(0,0,0,.22);padding:1.8rem 3rem 2rem 5.5rem;font-size:1.1rem;line-height:1.9;border-top:.15rem solid rgba(255,255,255,.12)}
+.cv-show{position:absolute;right:3rem;top:3rem;bottom:3rem;width:46rem;border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 1.5rem 4rem rgba(0,0,0,.45)}
+.cvs{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease;background:#fff}
+.cvs.on{opacity:1}
+.cvs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1.6rem 1.6rem 4.2rem;transform:scale(1);transition:transform 7s ease-out}
+.cvs.on img{transform:scale(1.07)}
+.cvs.sat{background:#0f2433}#cvsat{position:absolute;inset:0;background:#0f2433}
+#cvsat .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.6)}
+.cvcap{position:absolute;left:1.2rem;bottom:1.2rem;max-width:75%;background:rgba(13,42,62,.88);color:#fff;font-size:1rem;padding:.45rem .9rem;border-radius:.4rem;z-index:500}
+.cvdots{position:absolute;right:1.2rem;bottom:1.45rem;display:flex;gap:.5rem;z-index:600}
+.cvdots i{width:.75rem;height:.75rem;border-radius:50%;background:rgba(20,61,89,.25);cursor:pointer;border:.12rem solid #fff;transition:all .3s}
+.cvdots i.on{background:#2a7f8f;width:2rem;border-radius:.5rem}
+.edge{position:fixed;top:50%;transform:translateY(-50%);font:200 72px/1 sans-serif;color:rgba(120,140,155,.75);text-shadow:0 0 6px rgba(255,255,255,.6);pointer-events:none;opacity:0;transition:opacity .2s;z-index:1500}
+#eL{left:10px}#eR{right:10px}body.gl #eL,body.gr #eR{opacity:1}
+.mob .cv2{display:flex;flex-direction:column;padding:0 0 calc(150px + env(safe-area-inset-bottom))!important}
+.mob .cv2 .cv-show{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:40vh;min-height:260px;margin:54px 14px 0;border-radius:12px;flex:none}
+.mob .cv2 .cv-txt{position:static;width:auto;padding:22px 20px 8px}
+.mob .cv2 h1{font-size:26px}.mob .cv2 h1 span{font-size:22px}.mob .cv2 .kick{font-size:13px;margin-bottom:10px}.mob .cv2 .sub{font-size:16px;margin-top:12px}
+.mob .cv-tags{margin-top:14px}.mob .cv-tags span{font-size:14px;padding:5px 14px}
+.mob .cv2 .cv-foot{position:static;width:auto;padding:14px 20px;font-size:13px;line-height:1.8}
+.mob .cvcap{font-size:12px;left:10px;bottom:10px;padding:4px 8px}.mob .cvdots{right:10px;bottom:14px}.mob .cvdots i{width:8px;height:8px}.mob .cvdots i.on{width:20px}
+.mob .cvs img{padding:10px 10px 40px}
+</style></head><body>
 <div id="prog"></div>
 <div id="stage"><div id="metro" class="off"><div class="ln"></div><div class="done"></div></div>
-<section data-owner="＿＿＿＿" class="cover"><div class="bar"></div><h1>大里、太平的藍綠系統<br>山林與市區之間在哪裡斷掉？</h1>
-<p class="sub">哪裡該保全、哪裡該串連、哪裡該補綠</p>
-<div class="cv-foot"><p>第四組 景觀藍綠｜115-1 空間資訊整合應用專論 期末報告</p><p>範圍：臺中市大里區、太平區 66 里，14,959 ha｜115.12.19</p><p>報告人：黃漢琳｜組員：施辰霖、張祐甄、游傳覺、賴嘉怡、廖佳怡</p></div></section>
+<section data-owner="＿＿＿＿" class="cover cv2">
+<div class="cv-show" id="cvshow"><div class="cvs sat on"><div id="cvsat"></div><span class="cvcap">衛星影像｜大里區、太平區與主要河川</span></div><div class="cvs"><img src="img/m4.jpg" alt="圖 2-1　綠帶分布與國土生態綠網保育軸帶" loading="eager"><span class="cvcap">圖 2-1　綠帶分布與國土生態綠網保育軸帶</span></div><div class="cvs"><img src="img/m15.jpg" alt="圖 3-2　生態阻力面（10 m 網格）" loading="eager"><span class="cvcap">圖 3-2　生態阻力面（10 m 網格）</span></div><div class="cvs"><img src="img/m16.jpg" alt="圖 3-3　生態廊道與斷點" loading="eager"><span class="cvcap">圖 3-3　生態廊道與斷點</span></div><div class="cvs"><img src="img/m30.jpg" alt="圖 5-3　藍綠空間概念框架" loading="eager"><span class="cvcap">圖 5-3　藍綠空間概念框架</span></div><div class="cvdots"></div></div>
+<div class="cv-txt"><p class="kick">第四組 景觀藍綠｜115-1 空間資訊整合應用專論</p><div class="bar"></div><h1>大里、太平的藍綠系統<br><span>山林與市區之間<br>在哪裡斷掉？</span></h1>
+<p class="sub">哪裡該保全、哪裡該串連、哪裡該補綠</p><div class="cv-tags"><span class="tg1">保全</span><span class="tg2">串連</span><span class="tg3">補綠</span></div></div>
+<div class="cv-foot"><p>範圍：臺中市大里區、太平區 66 里，14,959 ha｜期末報告 115.12.19</p><p>報告人：黃漢琳</p><p>組員：施辰霖、張祐甄、游傳覺、賴嘉怡、廖佳怡</p></div></section>
 <section data-owner="＿＿＿＿" class="fig"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>研究範圍與核心問題</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="mapR" class="map"></div><div class="lg" id="mapRl"></div><span class="live">互動地圖</span></div>
 <p class="cap"><b>圖 1-1　研究範圍：臺中市大里區、太平區 66 里</b>｜資料來源：村里界與人口（115 年 9 月）、114 年都市計畫圖、OSM 水系與道路（2026 年 11 月）</p></div>
@@ -968,8 +1000,8 @@ body.laser #laser{display:block}
 <div class="card grn"><h5>對策</h5><p>斷點列為現地調查點，評估橋下空間、綠帶或生態通道（與交通組合作）</p></div></div></div></section>
 </div>
 <div id="laser"></div>
-<div id="nav"><button id="bp">◀</button><button id="bn">▶</button><button id="bf">全螢幕</button><button id="bl">雷射筆 L</button></div>
-<div id="help">左鍵下一頁、右鍵上一頁｜← → 換頁｜L 雷射筆｜F 全螢幕</div>
+<div id="eL" class="edge">‹</div><div id="eR" class="edge">›</div><div id="nav"><button id="bp">◀</button><button id="bn">▶</button><button id="bf">全螢幕</button><button id="bl">雷射筆 L</button></div>
+<div id="help">點畫面左側上一頁、右側下一頁｜右鍵上一頁｜← → 換頁｜L 雷射筆｜F 全螢幕</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){const st=document.getElementById('stage');const msg=document.createElement('div');msg.id='loadmsg';msg.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#fff;font:600 18px sans-serif;z-index:9999;background:#143d59;padding:14px 22px;border-radius:8px';msg.textContent='載入地圖資料中…';document.body.appendChild(msg);
@@ -1010,8 +1042,8 @@ function laser(){document.body.classList.toggle('laser')}
 function fs(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 const lz=document.getElementById('laser');addEventListener('mousemove',e=>{lz.style.left=e.clientX+'px';lz.style.top=e.clientY+'px'});
 bp.onclick=e=>{e.stopPropagation();show(cur-1)};
-const NOCLICK='#metro,.mapbox,.ctl,.lg,#nav,button,input,select,a,.leaflet-container';
-addEventListener('click',e=>{if(COARSE||e.button!==0||e.target.closest(NOCLICK))return;show(cur+1)});
+const NOCLICK='#metro,.cvdots,.mapbox,.ctl,.lg,#nav,button,input,select,a,.leaflet-container';
+addEventListener('click',e=>{if(e.button!==0||e.target.closest(NOCLICK))return;const x=e.clientX/innerWidth;if(COARSE){if(x<.22)show(cur-1);else if(x>.78)show(cur+1);return}show(x<.3?cur-1:cur+1)});addEventListener('mousemove',e=>{if(COARSE)return;const no=e.target.closest(NOCLICK),x=e.clientX/innerWidth;document.body.classList.toggle('gl',!no&&x<.3);document.body.classList.toggle('gr',!no&&x>.7)});
 addEventListener('contextmenu',e=>{if(e.target.closest(NOCLICK))return;e.preventDefault();show(cur-1)});
 bn.onclick=e=>{e.stopPropagation();show(cur+1)};bf.onclick=fs;bl.onclick=laser;
 // ---------- maps ----------
@@ -1190,13 +1222,18 @@ M.mapC={init(){const map=this.map=base('mapC');
   lg.innerHTML=h;sm.textContent='滑鼠移到村里看詳細數值'}
  sel.onchange=upd;upd()}};
 
+try{const sm=L.map("cvsat",{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomSnap:.25});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri World Imagery"}).addTo(sm);const tw=L.geoJSON(D.town,{style:{color:"#fff",weight:2.2,fill:false,opacity:.95}}).addTo(sm);L.geoJSON(D.river,{style:{color:"#5fd3f3",weight:2,opacity:.9}}).addTo(sm);D.town.features.forEach(f=>{const c=L.geoJSON(f).getBounds().getCenter();L.marker(c,{icon:L.divIcon({className:"",html:'<div style="color:#fff;font:700 15px sans-serif;text-shadow:0 0 4px #000,0 0 8px #000;white-space:nowrap;transform:translate(-50%,-50%)">'+f.properties.TOWNNAME+"</div>"}),interactive:false}).addTo(sm)});window.__cvfit=()=>{sm.invalidateSize();sm.fitBounds(tw.getBounds(),{padding:[24,24]})};setTimeout(window.__cvfit,50);setTimeout(window.__cvfit,600);addEventListener("resize",()=>setTimeout(window.__cvfit,100))}catch(e){}
 const COARSE=matchMedia('(pointer:coarse)').matches;
 if(!document.documentElement.requestFullscreen){const f=document.getElementById('bf');if(f)f.style.display='none'}
 let tx=0,ty=0,tOK=false;
 addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOK=!e.target.closest('.mapbox,.ctl,.lg,.tbl,#nav,select,input')},{passive:true});
 addEventListener('touchend',e=>{if(!tOK)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1))},{passive:true});
-if(COARSE)help.textContent='左右滑動換頁｜點地圖看數值｜雙指縮放地圖';
+if(COARSE)help.textContent='左右滑動或點兩側換頁｜點地圖看數值｜雙指縮放地圖';
 setTimeout(()=>help.style.opacity=0,6000);addEventListener('resize',fit);fit();let h0=1;try{h0=parseInt(location.hash.slice(1))||1}catch(e){}show(h0-1);
 
 }).catch(e=>{msg.textContent='地圖資料載入失敗，請重新整理'})})();
-</script><div id="modes"><a href="index.html">首頁</a><a href="map.html">互動地圖</a><a href="report.html">報告書</a></div></body></html>
+</script><div id="modes"><a href="index.html">首頁</a><a href="map.html">互動地圖</a><a href="report.html">報告書</a></div><script>(function(){const box=document.getElementById('cvshow');if(!box)return;const fr=[...box.querySelectorAll('.cvs')],dots=box.querySelector('.cvdots');let k=0,t;
+fr.forEach((f,i)=>{const b=document.createElement('i');b.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(b)});
+function go(i){fr[k].classList.remove('on');k=(i+fr.length)%fr.length;fr[k].classList.add('on');[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===k));
+ if(k===0&&window.__cvfit)window.__cvfit();clearTimeout(t);t=setTimeout(()=>go(k+1),k===0?6500:5000)}
+go(0)})();</script></body></html>
