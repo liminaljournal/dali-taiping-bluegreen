@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>第四組 景觀藍綠｜大里、太平藍綠系統串連</title>
+<style>/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+</style>
+<style>
+:root{--navy:#143d59;--teal:#2a7f8f;--light:#eef3f6;--grey:#6b7278;--dark:#222b33;--red:#b33a2e;--grn:#2e7d4a;--pr:#fbeeec;--pg:#eaf5ee;--org:#c27c0e;--line:#d5dbe0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1b2630;overflow:hidden;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;color:var(--dark)}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100rem;height:56.25rem;background:#fff;overflow:hidden}
+section{position:absolute;inset:0;padding:1.6rem 3rem 3.4rem 4rem;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(4rem);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s;background:#fff}
+section.back{transform:translateX(-4rem)}
+section.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.a{opacity:0;transform:translateY(1.4rem);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms + 150ms)}
+.a.l{transform:translateX(-1.6rem)}.a.r{transform:translateX(1.6rem)}.a.z{transform:scale(.96)}
+section.in .a{opacity:1;transform:none}
+.cover .bar.a{transform:scaleX(0);transform-origin:left}
+section.in .cover .bar.a,.cover.in .bar.a{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){section,.a{transition:none!important}}
+section::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.1rem;background:var(--navy)}
+section:not(.cover)::after{content:"第四組 景觀藍綠｜大里、太平藍綠系統串連";position:absolute;left:4rem;right:3rem;bottom:1rem;border-top:.12rem solid var(--line);padding-top:.5rem;font-size:.85rem;color:var(--grey)}
+.pg{position:absolute;right:3rem;bottom:1.05rem;font-size:.9rem;font-weight:700;color:var(--navy);z-index:5}
+.hd{display:flex;align-items:center;gap:1rem;margin-bottom:.4rem}
+.chip{background:var(--teal);color:#fff;font-weight:700;font-size:.95rem;padding:.25rem 1rem;border-radius:.4rem}
+.q{color:var(--grey);font-size:1rem}
+h2{color:var(--navy);font-size:2.3rem;margin-bottom:1.2rem}
+h2.sm{font-size:1.9rem;margin-bottom:.9rem}
+h4.teal{color:var(--teal);font-size:1.25rem;margin:.6rem 0 .4rem}
+.g{color:var(--grey)}
+.lead{font-size:1.15rem;margin-bottom:1.6rem}
+ul{list-style:none}
+ul li{position:relative;padding-left:1.5rem;margin:.55rem 0;font-size:1.2rem;line-height:1.45}
+ul li::before{content:"";position:absolute;left:.2rem;top:.55rem;width:.6rem;height:.6rem;background:var(--teal)}
+/* cover */
+.cover{background:var(--navy);color:#fff;padding:7rem 6rem}
+.cover::before{display:none}
+.cover .bar{width:6rem;height:.5rem;background:var(--teal);margin-bottom:2rem}
+.cover h1{font-size:3.4rem;line-height:1.35}
+.cover .sub{font-size:1.7rem;color:#b8d4dc;margin-top:1.6rem}
+.cv-foot{position:absolute;left:0;right:0;bottom:0;height:16rem;background:#0f3046;padding:3rem 6rem;font-size:1.2rem;color:#d8e4ea;line-height:2}
+.goal{background:var(--light);border-left:.5rem solid var(--navy);padding:1rem 1.6rem;margin-bottom:1.6rem}
+.goal b{color:var(--navy);font-size:1.25rem}.goal p{font-size:1.2rem;margin-top:.3rem;line-height:1.5}
+.qrow{display:flex;gap:1.5rem;flex:1}
+.qc{flex:1;border:.12rem solid var(--line);display:flex;flex-direction:column}
+.qh{background:var(--teal);color:#fff;text-align:center;font-weight:700;font-size:1.3rem;padding:.6rem}
+.qc h3{color:var(--navy);font-size:1.7rem;padding:1.4rem 1.6rem .6rem}
+.qc p{padding:0 1.6rem;font-size:1.1rem;line-height:1.7}
+.qc .to{margin-top:auto;padding-bottom:1.2rem;color:var(--teal);font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem 2rem;margin-bottom:1.6rem}
+.st{flex:1}.arr{color:var(--teal);font-size:1rem;margin-top:.8rem}
+.sh{background:var(--navy);color:#fff;font-weight:700;font-size:1.45rem;padding:.6rem 1.2rem;display:flex;align-items:center;gap:.8rem}.sn{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:#fff;color:var(--navy);font-size:1.1rem}.st.t .sn{color:var(--teal)}
+.st.t .sh{background:var(--teal)}
+.st p{background:var(--light);padding:.9rem 1.2rem;font-size:1.3rem;line-height:1.5;min-height:6.2rem}
+/* figure slide */
+.two{display:flex;gap:2rem;flex:1;min-height:0}
+.L{flex:0 0 60%;display:flex;flex-direction:column;min-height:0}
+.R{flex:1;display:flex;flex-direction:column;min-height:0}
+.figbox,.mapbox{flex:1;border:.12rem solid var(--line);display:flex;align-items:center;justify-content:center;min-height:0;position:relative;background:#fff}
+.figbox img{max-width:100%;max-height:100%;object-fit:contain}
+.cap{text-align:center;font-size:.9rem;color:var(--grey);margin-top:.4rem}
+.num{background:var(--navy);color:#fff;padding:.8rem 1.2rem}
+.num b{display:block;font-size:2.7rem;line-height:1.1}.num span{font-size:.95rem;color:#c9dde6}
+.R ul li{font-size:1.05rem;margin:.35rem 0}
+.R ul li::before{top:.45rem}
+.card{padding:.7rem 1rem .8rem 1.3rem;margin-top:.8rem;border-left:.4rem solid}
+.card h5{font-size:1.1rem;margin-bottom:.3rem}.card p{font-size:1.05rem;line-height:1.5}
+.card.red{background:var(--pr);border-color:var(--red)}.card.red h5{color:var(--red)}
+.card.grn{background:var(--pg);border-color:var(--grn)}.card.grn h5{color:var(--grn)}
+.two.eq>.card{flex:1;margin:0}.card.big h5{font-size:1.5rem;margin-bottom:.8rem}.card.big li{font-size:1.25rem}
+.card.red li::before{background:var(--red)}.card.grn li::before{background:var(--grn)}
+.tbl{width:100%;border-collapse:collapse;font-size:1.2rem}
+.tbl td{padding:1rem 1rem}.tbl tr:nth-child(odd){background:var(--light)}
+.tbl .k{color:var(--navy);font-weight:700;width:8rem}.tbl .b{font-weight:700;width:26rem}
+.tag{display:inline-block;color:#fff;font-weight:700;padding:.25rem 1rem;border-radius:.4rem}
+.tag.g,.blk.g{background:var(--grn)}.tag.o,.blk.o{background:var(--org)}.tag.t,.blk.t{background:var(--teal)}
+.three{display:flex;gap:1.5rem;margin-bottom:1.5rem}
+.blk{flex:1;color:#fff;padding:1.2rem 1.6rem;min-height:11rem}.blk h3{font-size:2rem;margin-bottom:.6rem}.blk p{font-size:1.2rem;line-height:1.5}
+/* map */
+.map{position:absolute;inset:0;background:#f7f8f6}
+.live{position:absolute;left:50%;transform:translateX(-50%);top:.6rem;z-index:500;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;padding:.15rem .6rem;border-radius:.3rem}
+.ctl{position:absolute;right:.6rem;top:.6rem;z-index:500;background:rgba(255,255,255,.95);border:.1rem solid var(--line);padding:.6rem .8rem;font-size:.9rem;max-width:15rem;line-height:1.7}
+.ctl:empty,.lg:empty{display:none}
+.ctl label{display:block;cursor:pointer}.ctl b{color:var(--navy)}
+.ctl input[type=range]{width:100%}
+.ctl button{font:inherit;font-size:.85rem;margin:.2rem .2rem 0 0;padding:.15rem .6rem;border:.1rem solid var(--teal);background:#fff;color:var(--teal);border-radius:.3rem;cursor:pointer}
+.ctl button:hover{background:var(--teal);color:#fff}
+.ctl select{font:inherit;font-size:.9rem;width:100%}
+.cnt{display:flex;gap:.4rem;margin-top:.3rem}.cnt span{flex:1;text-align:center;color:#fff;font-weight:700;padding:.1rem 0;border-radius:.2rem}
+.lg{position:absolute;left:.6rem;bottom:.6rem;z-index:500;background:rgba(255,255,255,.95);border:.1rem solid var(--line);padding:.5rem .8rem;font-size:.82rem;line-height:1.6}
+.lg i{display:inline-block;width:1rem;height:.7rem;margin-right:.4rem;vertical-align:middle}
+.leaflet-tooltip{font-family:inherit;font-size:.9rem}
+.leaflet-container{font-family:inherit}
+/* nav + laser */
+#nav{position:fixed;right:1rem;top:.8rem;z-index:2000;display:flex;gap:.4rem;opacity:0;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{font:inherit;font-size:.9rem;padding:.3rem .8rem;border:0;border-radius:.3rem;background:#fff;color:var(--navy);cursor:pointer}
+#prog{position:fixed;left:0;top:0;height:.3rem;background:var(--teal);z-index:2000;transition:width .2s}
+#laser{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;pointer-events:none;z-index:9999;display:none;
+ background:radial-gradient(circle,#fff 0 12%,#ff2a2a 30%,rgba(255,0,0,.55) 55%,rgba(255,0,0,0) 72%);box-shadow:0 0 14px 6px rgba(255,30,30,.45)}
+body.laser,body.laser *{cursor:none!important}
+body.laser #laser{display:block}
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:3.5rem;background:rgba(20,61,89,.85);color:#fff;padding:.3rem 1rem;border-radius:.3rem;transition:opacity 1s;z-index:2000;color:#9fb3c0;font-size:.8rem;opacity:1}
+.mhead,.mrow{display:grid;grid-template-columns:4.2rem 9rem 1fr 2rem 1fr 7rem;gap:.8rem;align-items:center}
+.mhead{font-size:.95rem;color:var(--grey);font-weight:700;padding:0 .8rem .4rem}
+.mtab{display:flex;flex-direction:column;gap:.6rem}
+.mrow{background:var(--light);padding:1.05rem .8rem;border-left:.4rem solid var(--navy)}
+.mrow.s{border-left-color:var(--teal);background:#e9f3f4}
+.mk{font-size:.9rem;font-weight:700;color:#fff;background:var(--navy);text-align:center;border-radius:.3rem;padding:.15rem 0}
+.mrow.s .mk{background:var(--teal)}
+.mt{font-weight:700;color:var(--navy);font-size:1.3rem}.mrow.s .mt{color:var(--teal)}
+.mm{font-size:1.15rem;line-height:1.45}.ma{color:var(--teal);text-align:center}
+.mo{font-size:1.18rem;line-height:1.45;font-weight:700;color:var(--dark)}.mf{font-size:.9rem;color:var(--grey)}
+.src{margin-top:auto;font-size:.85rem;color:var(--grey)}
+.lead2{font-size:1rem;margin:-.5rem 0 1rem}
+.fhd{display:grid;grid-template-columns:13rem 1fr;font-size:.95rem;font-weight:700;color:var(--grey);margin-bottom:.4rem}
+.fhd{grid-template-columns:13rem 14rem 1.6rem 15rem 1.6rem 1fr 1.6rem 11rem;gap:.5rem}
+.fhd div:nth-child(2){grid-column:2}.fhd div:nth-child(3){grid-column:4}.fhd div:nth-child(4){grid-column:6}.fhd div:nth-child(5){grid-column:8}
+.fbody{display:flex;flex-direction:column;gap:.7rem}
+.fq{display:flex;gap:.5rem}
+.fql{flex:0 0 13rem;background:var(--navy);color:#fff;padding:.8rem 1rem;display:flex;flex-direction:column;justify-content:center}
+.fql b{font-size:1.15rem;color:#9fd0da}.fql span{font-size:1.2rem;font-weight:700;line-height:1.35}
+.fsub{flex:1;display:flex;flex-direction:column;gap:.35rem}
+.fr{display:grid;grid-template-columns:14rem 1.6rem 15rem 1.6rem 1fr 1.6rem 11rem;gap:.5rem;align-items:center;background:var(--light);padding:.85rem .6rem}
+.fa{font-weight:700;color:var(--navy);font-size:1.12rem}.ff{font-size:1.08rem}.fi{font-size:1.12rem;font-weight:700;color:var(--red)}
+.fx{color:var(--teal);font-size:.8rem;text-align:center}
+.fo .tag{font-size:.95rem}.tag.n{background:var(--navy);font-size:.85rem!important}
+.fnote{margin-top:auto;font-size:.95rem;color:var(--grey);border-left:.3rem solid var(--teal);padding-left:.8rem}
+.chip{display:none}
+.hd{padding-left:46rem;min-height:2.6rem}
+#metro{position:absolute;left:4rem;top:.9rem;width:42rem;height:2.9rem;z-index:50;transition:opacity .4s}
+#metro.off{opacity:0;pointer-events:none}
+#metro .ln{position:absolute;left:.6rem;right:.6rem;top:.75rem;height:.35rem;background:#d5dbe0;border-radius:.2rem}
+#metro .done{position:absolute;left:.6rem;top:.75rem;height:.35rem;background:var(--navy);border-radius:.2rem;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+#metro .stn{position:absolute;top:0;transform:translateX(-50%);text-align:center;cursor:pointer}
+#metro .dot{width:1.1rem;height:1.1rem;margin:.37rem auto 0;border-radius:50%;background:#fff;border:.22rem solid #c3cbd1;transition:all .4s}
+#metro .stn.past .dot{border-color:var(--navy);background:var(--navy)}
+#metro .stn.now .dot{border-color:var(--teal);background:#fff;transform:scale(1.45);box-shadow:0 0 0 .35rem rgba(42,127,143,.22)}
+#metro .lb{font-size:.78rem;color:#9aa3aa;white-space:nowrap;margin-top:.2rem;transition:color .4s}
+#metro .stn.past .lb{color:var(--navy)}
+#metro .stn.now .lb{color:var(--teal);font-weight:700;font-size:.9rem}
+.core{background:var(--navy);color:#fff;padding:1rem 1.3rem}.core span{font-size:.95rem;color:#9fd0da;font-weight:700}.core b{display:block;font-size:1.45rem;line-height:1.4;margin-top:.3rem}
+.cap b{color:var(--dark);font-weight:700}
+.tbl.t5{font-size:1.22rem}.tbl.t5 td{padding:1.6rem .8rem;vertical-align:top;line-height:1.45}.tbl.t5 .th td{font-weight:700;color:var(--grey);font-size:.95rem;background:#fff;padding:.3rem .8rem}
+.tbl.t5 .k{width:7rem}.tbl.t5 .k .tag{margin-top:.5rem;font-size:.9rem}.tbl.t5 .b{width:12rem;font-size:1.35rem;color:var(--navy)}.tbl.t5 .ev{width:7.5rem;color:var(--teal);font-weight:700}.tbl.t5 .mn{width:15rem;color:var(--grey)}
+
+/* ---------- mobile / tablet portrait ---------- */
+.mob,.mob body{overflow:hidden}
+.mob #stage{position:fixed;inset:0;left:0;top:0;transform:none;width:100%;height:100%}
+.mob section{padding:calc(3.6rem + env(safe-area-inset-top)) 1.4rem calc(5rem + env(safe-area-inset-bottom)) 1.8rem;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mob section::before{width:.5rem}
+.mob section:not(.cover)::after,.mob .pg{display:none}
+.mob #metro{left:1.6rem;right:1rem;width:auto;top:calc(.6rem + env(safe-area-inset-top))}
+.mob #metro .lb{display:none}.mob #metro .stn.now .lb{display:block;font-size:1.1rem}
+.mob .hd{padding-left:0;margin-top:0}.mob .q{font-size:1.1rem}
+.mob h2,.mob h2.sm{font-size:2.1rem;margin-bottom:1rem}
+.mob .two{flex-direction:column;gap:1.2rem;flex:none}
+.mob .L{flex:none}.mob .R{flex:none}
+.mob .figbox,.mob .mapbox{flex:none;height:62vh}
+.mob .cap{font-size:1.05rem}
+.mob ul li,.mob .R ul li{font-size:1.4rem}.mob .card p,.mob .card li{font-size:1.4rem}.mob .card h5{font-size:1.45rem}
+.mob .num b{font-size:3rem}.mob .num span{font-size:1.2rem}
+.mob .ctl{font-size:1.15rem;max-width:60%;max-height:45%;overflow:auto}.mob .lg{font-size:1.05rem;max-width:70%}
+.mob .qrow,.mob .three{flex-direction:column;flex:none}
+.mob .flow{grid-template-columns:1fr}
+.mob .fhd,.mob .mhead,.mob .fx,.mob .ma{display:none}
+.mob .fq{flex-direction:column}.mob .fql{flex:none}
+.mob .fr,.mob .mrow{grid-template-columns:1fr;gap:.3rem}
+.mob .tbl{display:block;overflow-x:auto}.mob .tbl.t5 td{min-width:9rem}
+.mob .cover{padding:6rem 2rem}.mob .cover h1{font-size:3rem}.mob .cv-foot{height:auto;padding:2rem}
+.mob #nav{opacity:1;top:auto;bottom:max(.8rem,env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
+.mob #nav button{font-size:1.3rem;padding:.6rem 1.4rem}
+.mob #bl{display:none}.mob #help{bottom:auto;top:3rem}
+.mob .goal p,.mob .lead,.mob .lead2{font-size:1.3rem}
+.mob section{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}#modes{position:fixed;top:.7rem;right:1rem;z-index:2100;display:flex;gap:6px}#modes a{white-space:nowrap;font:600 13px/1 "Microsoft JhengHei","PingFang TC",sans-serif;color:#fff;background:rgba(20,61,89,.88);text-decoration:none;padding:8px 12px;border-radius:16px}#modes a:hover{background:#2a7f8f}#nav{top:auto!important;bottom:.8rem!important;opacity:.35}.mob #modes{top:auto;bottom:calc(4.4rem + env(safe-area-inset-bottom));left:0;right:0;justify-content:center;width:auto}.mob #modes a{font-size:14px;padding:9px 14px;background:#143d59}.mob .cv-foot{padding-bottom:9rem!important}</style></head><body>
+<div id="prog"></div>
+<div id="stage"><div id="metro" class="off"><div class="ln"></div><div class="done"></div></div>
+<section data-owner="＿＿＿＿" class="cover"><div class="bar"></div><h1>大里、太平的藍綠系統<br>山林與市區之間在哪裡斷掉？</h1>
+<p class="sub">哪裡該保全、哪裡該串連、哪裡該補綠</p>
+<div class="cv-foot"><p>第四組 景觀藍綠｜115-1 空間資訊整合應用專論 期末報告</p><p>範圍：臺中市大里區、太平區 66 里，14,959 ha｜115.12.19</p><p>報告人：黃漢琳｜組員：施辰霖、張祐甄、游傳覺、賴嘉怡、廖佳怡</p></div></section>
+<section data-owner="＿＿＿＿" class="fig"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>研究範圍與核心問題</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="mapR" class="map"></div><div class="lg" id="mapRl"></div><span class="live">互動地圖</span></div>
+<p class="cap"><b>圖 1-1　研究範圍：臺中市大里區、太平區 66 里</b>｜資料來源：村里界與人口（115 年 9 月）、114 年都市計畫圖、OSM 水系與道路（2026 年 11 月）</p></div>
+<div class="R"><div class="core"><span>核心問題</span><b>大里、太平的山林與市區之間，藍綠網絡斷在哪裡？要怎麼接回來？</b></div>
+<h4 class="teal">範圍概況</h4><ul><li>66 里、14,959 ha、411,857 人（115 年 9 月）</li><li>都市計畫區約 16%（大里、太平市區）；非都市土地約 84%（東側山林、西南農地）</li><li>7 條主要河川由太平山區流向大里市區，匯入大里溪</li><li>河岸延伸分析擴及大里溪集水區</li></ul>
+<div class="card grn"><h5>為什麼依循鄉村地區計畫手冊</h5><p>範圍八成以上是非都市土地；藍帶、綠帶的盤點項目沿用手冊表 13</p></div></div></div></section>
+<section data-owner="＿＿＿＿"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>規劃依據：手冊要求什麼，本研究怎麼做</h2>
+<div class="mhead"><div></div><div></div><div>《鄉村地區計畫規劃作業手冊》景觀小節（參、二、（一）8）</div><div></div><div>本研究對應分析與成果</div><div>對應圖</div></div>
+<div class="mtab"><div class="mrow "><div class="mk">分析</div><div class="mt">藍帶</div><div class="mm">以國土利用現況調查成果，盤點藍帶系統位置與分布</div><div class="ma">▶</div><div class="mo">E2 藍帶 551.6 ha（國土利用現況）；灌排渠道 15.9 km（農田水利署）</div><div class="mf">圖 3-1</div></div><div class="mrow "><div class="mk">分析</div><div class="mt">綠帶 A</div><div class="mm">依國土利用現況調查與國土生態綠網關注範圍，盤點應維護的綠帶</div><div class="ma">▶</div><div class="mo">E3 綠帶 9,785 ha；綠網保育軸帶 3,030 ha</div><div class="mf">圖 2-1</div></div><div class="mrow "><div class="mk">分析</div><div class="mt">綠帶 B</div><div class="mm">計算綠覆比例，目標「綠覆面積零減損」；套疊分區與使用地確認允許使用</div><div class="ma">▶</div><div class="mo">各里綠覆率、每人公園綠地；可建築分區內綠帶 180 ha</div><div class="mf">圖 2-2～2-4</div></div><div class="mrow s"><div class="mk">策略</div><div class="mt">①藍帶維護</div><div class="mm">具防洪排水功能的蓄水空間、舊有水圳與埤塘應盡量維護</div><div class="ma">▶</div><div class="mo">大里西南水圳與農地兼滯洪（39.9 ha）</div><div class="mf">圖 5-1</div></div><div class="mrow s"><div class="mk">策略</div><div class="mt">②綠帶維護</div><div class="mm">應維護綠帶避免開發破壞、減少非必要人工構造物；公園綠化並種原生種，形成生態跳島</div><div class="ma">▶</div><div class="mo">保全：A 類里、核心區；補綠：D 類 34 里、跳島 57 處</div><div class="mf">圖 5-2</div></div><div class="mrow s"><div class="mk">策略</div><div class="mt">③藍綠串聯</div><div class="mm">不妨害農地利用與鄉村紋理下，以人行道、自行車道、河川水路綠帶等串聯藍綠帶</div><div class="ma">▶</div><div class="mo">串連：E5 河岸連續性、E6 廊道與道路斷點</div><div class="mf">圖 3-1、3-3</div></div></div>
+<p class="src">資料來源：內政部國土管理署（114 年 12 月）《鄉村地區計畫規劃作業手冊》，頁 37–39；手冊內容為摘要整理，完整原文請見手冊。</p></section>
+<section data-owner="＿＿＿＿"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>研究流程：從問題到課題與對策</h2>
+<p class="g lead2">資料：國土利用現況調查（藍帶、綠帶、河道）、使用分區、OSM 水系線（河川中心線）、農田水利署灌排渠道、國土生態綠網、115 年 9 月村里人口｜範圍：大里、太平 66 里（14,959 ha）</p>
+<div class="fhd"><div>研究問題</div><div>分析方法</div><div>關鍵發現</div><div>課題（第四章）</div><div>對策</div></div>
+<div class="fbody"><div class="fq"><div class="fql"><b>問題一</b><span>藍綠在哪裡、缺在哪裡？</span></div><div class="fsub"><div class="fr"><div class="fa">E2、E3 藍綠判定</div><div class="fx">▶</div><div class="ff">綠帶 9,785 ha 集中太平山區</div><div class="fx">▶</div><div class="fi">課題一 現有綠帶面臨流失</div><div class="fx">▶</div><div class="fo"><span class="tag g">保全</span></div></div><div class="fr"><div class="fa">指標：各里綠覆率</div><div class="fx">▶</div><div class="ff">22 里 < 5%（16.8 萬人）</div><div class="fx">▶</div><div class="fi">課題二 人口密集的里缺綠</div><div class="fx">▶</div><div class="fo"><span class="tag o">補綠</span></div></div><div class="fr"><div class="fa">指標：每人公園綠地</div><div class="fx">▶</div><div class="ff">29 里 < 1 m²（17.7 萬人）</div><div class="fx">▶</div><div class="fi">課題二 人口密集的里缺公園</div><div class="fx">▶</div><div class="fo"><span class="tag o">補綠</span></div></div><div class="fr"><div class="fa">E3 綠帶 × 使用分區</div><div class="fx">▶</div><div class="ff">可建築分區內 180 ha</div><div class="fx">▶</div><div class="fi">課題一 現有綠帶面臨流失</div><div class="fx">▶</div><div class="fo"><span class="tag g">保全</span></div></div></div></div><div class="fq"><div class="fql"><b>問題二</b><span>河岸在哪裡斷掉？</span></div><div class="fsub"><div class="fr"><div class="fa">E5 河岸連續性＋E6 廊道</div><div class="fx">▶</div><div class="ff">大里溪 22／23 段斷裂；斷點在道路</div><div class="fx">▶</div><div class="fi">課題三 藍綠網絡在山麓線斷掉</div><div class="fx">▶</div><div class="fo"><span class="tag t">串連</span></div></div><div class="fr"><div class="fa">延伸：河川區域疊圖</div><div class="fx">▶</div><div class="ff">27 段人工河岸在區域外</div><div class="fx">▶</div><div class="fi">課題三 藍綠網絡在山麓線斷掉</div><div class="fx">▶</div><div class="fo"><span class="tag t">串連</span></div></div></div></div><div class="fq"><div class="fql"><b>問題三</b><span>哪裡保全、串連、補綠？</span></div><div class="fsub"><div class="fr"><div class="fa">綜合疊圖＋村里 A–D 分類</div><div class="fx">▶</div><div class="ff">D 類 34 里（25.3 萬人）</div><div class="fx">▶</div><div class="fi">分區施策：東守、西接、交界補</div><div class="fx">▶</div><div class="fo"><span class="tag n">A 保全｜B 交界｜C 維持｜D 補綠</span></div></div></div></div></div>
+<p class="fnote">所有結論再以敏感度分析檢驗（第六章）：換環帶寬度、門檻、合併距離後是否仍成立</p></section>
+<section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第二章 藍綠現況</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">綠帶沿山麓線一分為二，綠網關注的是東邊淺山</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m4" class="map"></div><div class="ctl" id="m4c"></div><div class="lg" id="m4l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-1　大里、太平綠帶分布與國土生態綠網保育軸帶</b>｜資料來源：國土利用現況調查（109–110 年）、國土生態綠網保育軸帶（114 年 1141 版）</p></div>
+<div class="R"><div class="num"><b>65.4%</b><span>兩區綠覆率；森林幾乎全在太平山區</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>綠帶 9,785 ha：森林 5,785、農地 3,901、公園 99 ha</li><li>大里只剩西南平原農田，3,560 塊農地有 2,380 塊不到 0.5 ha</li><li>綠網保育軸帶 3,030 ha，其中 803 ha 是農地</li></ul>
+<div class="card red"><h5>課題一｜現有綠帶面臨流失</h5><p>東側山林與綠網軸帶是保全主體；軸帶內 803 ha 農地缺乏保育誘因</p></div>
+<div class="card grn"><h5>對策</h5><p>山區綠帶以維護為主；軸帶內農地推動友善生產，不新增人工構造物</p></div></div></div></section>
+<section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第二章 藍綠現況</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">180 公頃綠帶在可建築分區，最可能先消失</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m9" class="map"></div><div class="ctl" id="m9c"></div><div class="lg" id="m9l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-4　大里、太平可建築分區內的綠帶</b>｜資料來源：國土利用現況調查（109–110 年）、114 年都市計畫圖、非都市土地使用地</p></div>
+<div class="R"><div class="num"><b>180 ha</b><span>位於住宅區、商業區等可建築分區的綠帶</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>97% 的綠帶在保育、農業性質分區</li><li>可建築分區內：農地 137、森林 38、公園 5 ha</li><li>最多：大里里 33、東昇里 25、東和里 20 ha</li></ul>
+<div class="card red"><h5>課題一｜現有綠帶面臨流失</h5><p>住宅區、商業區內 180 ha 綠帶依法可開發，會隨開發流失</p></div>
+<div class="card grn"><h5>對策</h5><p>開發時要求公園綠地留設與綠化，補回綠覆（與居住組合作）</p></div></div></div></section>
+<section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？</span></div><h2 class="sm">大里溪 23 段河岸有 22 段斷裂</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="mapA" class="map"></div><div class="ctl" id="mapAc"></div><div class="lg" id="mapAl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-1　大里、太平主要河川河岸綠帶連續性</b>｜資料來源：國土利用現況調查（109–110 年）、OSM 水系線（2026 年 11 月）</p></div>
+<div class="R"><div class="num"><b>22 / 23</b><span>大里溪河岸斷裂段數（500 m 一段）</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>106 段：連續 46、部分連續 13、斷裂 47</li><li>大里溪最長連續斷裂 16 段，約 8 km</li><li>頭汴坑溪 10 段「部分連續」，兩岸還有農地</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>河道連續，兩岸卻是道路、工廠與住宅</p></div>
+<div class="card grn"><h5>對策</h5><p>先補頭汴坑溪「部分連續」河段；堤頂與高灘地綠化</p></div></div></div></section>
+<section class="fig" data-owner="施辰霖"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？（延伸）</span></div><h2 class="sm">27 段人工河岸不在河川區域內，現行法規管不到</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m28" class="map"></div><div class="ctl" id="m28c"></div><div class="lg" id="m28l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-4　大里溪集水區人工河岸與河川區域</b>｜資料來源：中央管河川區域線（水利署，2026 年）、國土利用現況調查（109–110 年）</p></div>
+<div class="R"><div class="num"><b>27 段</b><span>河川區域外的人工河岸（共 126 段）</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>河川區域內 68、部分重疊 31、區域外 27 段</li><li>區域內可依水利法 §78-1 由第三河川分署修補</li><li>區域外者多在中央管河段上游</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>河川區域外的人工河岸，現行法規沒有要求退縮或綠化</p></div>
+<div class="card grn"><h5>對策</h5><p>區域內由河川分署施作；區域外靠都市計畫通檢、出流管制與開發審議</p></div></div></div></section>
+<section class="fig" data-owner="廖佳怡"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題二 河岸在哪裡斷掉？（延伸）</span></div><h2 class="sm">河岸自然度：五條溪一出山口，自然度隨即大幅下降</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m22" class="map"></div><div class="ctl" id="m22c"></div><div class="lg" id="m22l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-5　大里溪集水區河岸自然度</b>｜資料來源：國土利用現況調查（109–110 年）（集水區其餘以 WMTS 圖磚判釋）、水利署河川面</p></div>
+<div class="R"><div class="num"><b>126 個</b><span>集水區 301 個河岸單元中的人工單元</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>自然 108／半自然 49／人工 126</li><li>山區源頭→盆地：草湖溪 85%→31%、旱溪 68%→12%</li><li>自然度＝河岸 50 m 內未經建設土地的比例</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>河川一出山口，兩岸就被開發，自然度大幅下降</p></div>
+<div class="card grn"><h5>對策</h5><p>山區源頭維持、盆地河段修補；人工單元列為優先修補清單</p></div></div></div></section>
+<section class="fig" data-owner="張祐甄"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題二 河岸在哪裡斷掉？（延伸）</span></div><h2 class="sm">水系三段與斷點：5 處斷點都在交界處與盆地，頭汴坑溪沒有中斷</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m23" class="map"></div><div class="ctl" id="m23c"></div><div class="lg" id="m23l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-6　大里溪集水區水系三段與斷點</b>｜資料來源：國土利用現況調查（109–110 年）、內政部 20 m DEM</p></div>
+<div class="R"><div class="num"><b>5 處</b><span>自然→人工的斷點，全在交界處與盆地</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>交界處自然度：大里溪 18%、旱溪 37%、廍子溪 40%</li><li>草湖溪 50%、頭汴坑溪 79%，都沒有斷點</li><li>以坡度 5° 與匯流點 3 km 分出山區、匯流、盆地三段</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>斷點集中在山區與市區交界，是串連的關鍵位置</p></div>
+<div class="card grn"><h5>對策</h5><p>交界處列為修補優先區；頭汴坑溪條件最好，作為示範流域</p></div></div></div></section>
+<section class="fig" data-owner="賴嘉怡"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題二 河岸在哪裡斷掉？（延伸）</span></div><h2 class="sm">河岸自然度演變：二十年間 79 個單元轉為人工，集中在盆地段</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m24" class="map"></div><div class="ctl" id="m24c"></div><div class="lg" id="m24l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-7　大里溪集水區河岸自然度演變（2006 年至今）</b>｜資料來源：國土利用現況調查（2006 年、109–110 年）</p></div>
+<div class="R"><div class="num"><b>79 個</b><span>2006 年至今轉為人工的河岸單元</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>兩期可比較 278 個單元：下降 109、維持 164、改善 5</li><li>盆地段劣化：大里溪 28／41、旱溪 24／50、草湖溪 14／21</li><li>山區源頭大致維持</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>人工化仍在盆地持續發生，不只是既有問題</p></div>
+<div class="card grn"><h5>對策</h5><p>盆地段新開發納入出流管制與開發審議，避免再人工化</p></div></div></div></section>
+<section class="fig" data-owner="施辰霖"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題三 哪裡保全、串連、補綠？（延伸）</span></div><h2 class="sm">聚落與河岸：391 處臨河聚落中，153 處鄰近的只是人工河岸</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m25" class="map"></div><div class="ctl" id="m25c"></div><div class="lg" id="m25l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-8　大里溪集水區聚落與河岸關係</b>｜資料來源：國土利用現況調查（109–110 年）、水利署河川面</p></div>
+<div class="R"><div class="num"><b>153 處</b><span>臨河但只鄰近人工河岸的待改善聚落</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>聚落 723 處，河岸 500 m 內 391 處</li><li>親水生態節點 238 處</li><li>待改善最多：大里溪 58、頭汴坑溪 38</li></ul>
+<div class="card red"><h5>課題二｜人口密集的里缺綠、缺公園</h5><p>臨河不等於可親水：堤防、護岸擋住居民</p></div>
+<div class="card grn"><h5>對策</h5><p>待改善聚落旁的河段優先做堤頂步道與親水節點（與交通組合作）</p></div></div></div></section>
+<section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題三 哪裡保全、串連、補綠？（延伸）</span></div><h2 class="sm">文化資產：5 處在河岸 600 m 內，可直接納入河岸步道</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m26" class="map"></div><div class="ctl" id="m26c"></div><div class="lg" id="m26l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-9　大里溪集水區文化資產與河岸距離</b>｜資料來源：文化部文化資產局公告點位、國土利用現況調查（109–110 年）</p></div>
+<div class="R"><div class="num"><b>5 處</b><span>距河岸 600 m 內的指定或登錄文化資產</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>文化資產 13 處：古蹟 4、歷史建築 8、文化景觀 1</li><li>頭汴坑警察官吏派出所 67 m、邱先甲墓園 92 m</li><li>太平買菸場、大里菸草再乾燥場緊鄰河岸</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>串連只談生態，缺少讓人走進河岸的理由</p></div>
+<div class="card grn"><h5>對策</h5><p>緊鄰者納入河岸步道，較遠者以支線連接</p></div></div></div></section>
+<section class="fig" data-owner="游傳覺"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">跨面向疊合（W12 災害）</span></div><h2 class="sm">連回 W12：淹水 0.5 m 以上的 40 公頃有一半是農地，核心區兩成在坡地災害潛勢內</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m20" class="map"></div><div class="ctl" id="m20c"></div><div class="lg" id="m20l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-10　大里、太平綠帶與 W12 災害潛勢疊合</b>｜資料來源：國土利用現況調查（109–110 年）、W12 淹水與坡地災害潛勢（教師解答圖層）</p></div>
+<div class="R"><div class="num"><b>39.9 ha</b><span>淹水 ≥ 0.5 m 範圍內的綠帶，其中農地 22.4 ha</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>夏田里 28.0 ha、大里里 8.4 ha</li><li>核心區 5,495 ha 中 1,247 ha 在坡地災害潛勢內</li><li>保育與防災在山區目標一致</li></ul>
+<div class="card red"><h5>課題一｜現有綠帶面臨流失</h5><p>大里西南農地同時是綠帶與滯洪空間，流失就同時失去兩種功能</p></div>
+<div class="card grn"><h5>對策</h5><p>大里西南農地維持農用兼滯洪（與災害組合作）</p></div></div></div></section>
+<section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第五章 空間發展構想</span><span class="q">問題三 哪裡保全、串連、補綠？</span></div><h2 class="sm">山林是一整塊，平原只剩河道這幾條線</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="mapB" class="map"></div><div class="ctl" id="mapBc"></div><div class="lg" id="mapBl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 5-1　大里、太平藍綠綜合網絡</b>｜資料來源：國土利用現況調查（109–110 年）、國土生態綠網、W12 淹水潛勢</p></div>
+<div class="R"><div class="num"><b>39.9 ha</b><span>淹水潛勢內的綠帶，可兼滯洪（夏田里 28 ha）</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>東半部：核心區與綠網軸帶</li><li>西半部：河道是唯一連續的低阻力帶，兩岸多斷裂</li><li>核心區有 1,247 ha 位於坡地災害潛勢</li></ul>
+<div class="card red"><h5>策略｜東守、西接、交界補</h5><p>三個區位的問題不同，要分區施策</p></div>
+<div class="card grn"><h5>對策</h5><p>保全山林、沿河道串連、補綠市區；大里西南農地兼滯洪（與災害組合作）</p></div></div></div></section>
+<section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第五章 空間發展構想</span><span class="q">問題三 哪裡保全、串連、補綠？</span></div><h2 class="sm">六成人口住在「補綠優先」的里</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="mapC" class="map"></div><div class="ctl" id="mapCc"></div><div class="lg" id="mapCl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 5-2　大里、太平 66 里藍綠類型</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p></div>
+<div class="R"><div class="num"><b>34 里</b><span>D 類補綠優先，共 25.3 萬人</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>A 保全 12｜B 交界 12｜C 綠地維持 8｜D 補綠優先 34</li><li>換三組門檻，27 里（20.5 萬人）始終是 D 類</li><li>A 類里同時是高齡、人口減少的里</li></ul>
+<div class="card red"><h5>策略｜村里分類</h5><p>四類里的需要不同，不能全區同一套</p></div>
+<div class="card grn"><h5>對策</h5><p>A 保全山林農地｜B 守住藍綠交界｜C 維持公園品質｜D 優先補綠</p></div></div></div></section>
+<section class="fig" data-owner="＿＿＿＿"><div class="hd"><span class="chip">第五章 空間發展構想</span><span class="q">對策空間化（選做）</span></div><h2 class="sm">藍綠空間概念框架：保全源頭、修補交界、串連盆地</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m30" class="map"></div><div class="ctl" id="m30c"></div><div class="lg" id="m30l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 5-3　大里溪集水區藍綠空間概念框架</b>｜資料來源：本組分析綜整（國土利用現況調查（109–110 年）、2006 年國土利用調查、20 m DEM、水利署河川區域線）</p></div>
+<div class="R"><div class="num"><b>1,823 ha</b><span>山區保全區（連續林地＋自然河段）</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>修補：126 個人工單元、5 處斷點</li><li>廊道 12.2 km、阻斷段 4 處；跨河串連節點 48 處</li><li>示範流域：頭汴坑溪</li></ul>
+<div class="card red"><h5>策略｜對策空間化</h5><p>三個課題的對策要落到地圖上，並寫出執行途徑</p></div>
+<div class="card grn"><h5>對策</h5><p>保全源頭（課題一）、修補交界（課題三）、串連盆地與補綠（課題二、三）</p></div></div></div></section>
+<section data-owner="＿＿＿＿"><div class="hd"><span class="chip">第四章 課題與對策</span></div><h2>課題—對策對照表</h2><table class="tbl t5"><tr class="th"><td>課題</td><td></td><td>空間位置</td><td>圖上的證據</td><td>對策</td><td>對應手冊策略</td></tr><tr><td class="k">課題一<br><span class="tag g">保全</span></td><td class="b">現有綠帶面臨流失</td><td>太平東側核心區（5,495 ha）與綠網軸帶；可建築分區內綠帶 180 ha（大里里 33、東昇里 25、東和里 20 ha）</td><td class="ev">圖 2-1、2-4</td><td>山區綠帶以維護為主、軸帶農地友善生產；開發時留設公園綠地、補回綠覆</td><td class="mn">②綠帶維護：避免開發破壞、減少人工構造物；綠覆面積零減損</td></tr><tr><td class="k">課題二<br><span class="tag o">補綠</span></td><td class="b">人口密集的里缺綠、缺公園</td><td>D 類 34 里（25.3 萬人），集中大里與太平市區；29 里每人公園綠地不到 1 m²</td><td class="ev">圖 2-2、2-3、5-2</td><td>學校、公有地、河川區轉作公園與生態跳島；綠覆率 5% 以下的里優先</td><td class="mn">②綠帶維護：公園綠化、種植原生種，形成生態跳島</td></tr><tr><td class="k">課題三<br><span class="tag t">串連</span></td><td class="b">藍綠網絡在山麓線斷掉</td><td>大里溪 22／23 段斷裂；勤益里等道路斷點；河川區域外 27 段人工河岸</td><td class="ev">圖 3-1、3-3、3-4</td><td>先補頭汴坑溪部分連續河段；斷點現地調查；區域內由河川分署、區域外靠都市計畫通檢與審議</td><td class="mn">③藍綠串聯；①藍帶維護</td></tr></table></section>
+<section data-owner="＿＿＿＿"><div class="hd"><span class="chip">第六章 敏感度分析</span></div><h2>哪些結論穩定、哪些要保留說明</h2><div class="two eq">
+<div class="card grn big"><h5>穩定的結論</h5><ul><li>E5 環帶寬 50／100／200 m：斷裂段 55／47／44</li><li>E5 門檻換三組：斷裂段 42–52</li><li>E6 合併距離 25／100 m：與 50 m 重疊 92%／83%</li><li>村里門檻換三組：27 里（20.5 萬人）始終是 D 類</li><li>河川區域外 27 段，換門檻不變</li></ul></div>
+<div class="card red big"><h5>敏感、需說明的結論</h5><ul><li>綠帶計入草生地：大里溪綠帶 12%→37%，斷裂段 47→19</li><li>E6 改用本組阻力值：廊道只重疊 61%</li><li>廊道位置是現地調查的優先清單，不是確定路線</li><li>報告時說明綠帶採課堂定義</li></ul></div></div></section>
+<section data-owner="＿＿＿＿" data-concl="1"><div class="hd"><span class="chip">第五章 空間發展構想</span></div><h2>結論：東守、西接、交界補</h2>
+<div class="three"><div class="blk g"><h3>保全｜課題一</h3><p>太平東側核心區 5,495 ha 與綠網軸帶，以維護為主</p></div><div class="blk t"><h3>串連｜課題三</h3><p>沿河道接回山林；先做頭汴坑溪，道路斷點現地調查</p></div><div class="blk o"><h3>補綠｜課題二</h3><p>D 類 34 里優先；可建築分區 180 ha 開發時補回綠覆</p></div></div>
+<div class="goal"><b>示範流域：頭汴坑溪</b><p>山麓交界處河岸自然度 79%，沒有廊道斷點；10 段「部分連續」河段兩岸仍有農地，少量工程即可接通</p></div>
+<h4 class="teal">跨組合作</h4><ul><li>居住組：住宅區農地開發與綠覆補回｜產業組：工廠與農地破碎</li><li>交通組：河岸步道與道路斷點｜災害組：農地兼滯洪、坡地災害｜公設組：學校與公有地轉作公園</li></ul></section>
+<section data-owner="＿＿＿＿" class="cover apxs"><div class="bar"></div><h1>附錄</h1><p class="sub">問答備用：研究目標、綠覆率與公園綠地分圖、阻力面、廊道</p></section>
+<section data-owner="＿＿＿＿" class="apxs"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>研究目標與研究問題</h2>
+<div class="goal"><b>研究目標</b><p>盤點大里、太平的藍帶與綠帶，找出藍綠網絡斷掉的位置，依《鄉村地區計畫規劃作業手冊》提出保全、串連、補綠的空間策略</p></div>
+<div class="qrow"><div class="qc"><div class="qh">問題一</div><h3>藍綠在哪裡、缺在哪裡？</h3><p class="g">E2 藍帶、E3 綠帶<br>綠覆率、公園綠地、開發壓力</p><p class="to">→ 第二章</p></div><div class="qc"><div class="qh">問題二</div><h3>河岸在哪裡斷掉？</h3><p class="g">E5 河岸連續性、阻力面<br>E6 廊道與斷點、河川區域</p><p class="to">→ 第三章</p></div><div class="qc"><div class="qh">問題三</div><h3>哪裡保全、串連、補綠？</h3><p class="g">綜合網絡、村里分類<br>示範流域</p><p class="to">→ 第四、五章</p></div></div></section>
+<section class="fig apxs" data-owner="黃漢琳"><div class="hd"><span class="chip">第二章 藍綠現況</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">22 個里綠覆率不到 5%，住了 16.8 萬人</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m5" class="map"></div><div class="ctl" id="m5c"></div><div class="lg" id="m5l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-2　大里、太平 66 里綠覆率</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p></div>
+<div class="R"><div class="num"><b>22 里</b><span>綠覆率不到 5%，共 16.8 萬人</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>大里區 23.8%、太平區 75.4%</li><li>低綠覆的里全在大里與太平市區</li><li>大里里 49% 多是農地：綠覆率只說量，不說類型</li></ul>
+<div class="card red"><h5>課題二｜人口密集的里缺綠、缺公園</h5><p>人口最密的里綠最少，22 里綠覆率不到 5%</p></div>
+<div class="card grn"><h5>對策</h5><p>以綠覆率 5% 以下的里為補綠對象，追蹤「綠覆面積零減損」</p></div></div></div></section>
+<section class="fig apxs" data-owner="黃漢琳"><div class="hd"><span class="chip">第二章 藍綠現況</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">29 個里每人公園綠地不到 1 m²</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m6" class="map"></div><div class="ctl" id="m6c"></div><div class="lg" id="m6l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-3　大里、太平 66 里每人公園綠地面積</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p></div>
+<div class="R"><div class="num"><b>29 里</b><span>每人公園綠地不到 1 m²，共 17.7 萬人</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>兩區平均每人 2.4 m²</li><li>6 個里完全沒有公園綠地</li><li>與綠覆率的相關係數只有 0.42</li></ul>
+<div class="card red"><h5>課題二｜人口密集的里缺綠、缺公園</h5><p>有綠不等於有公園：農地與山林看得到但進不去</p></div>
+<div class="card grn"><h5>對策</h5><p>盤點學校、公有閒置地、河川區，轉作公園或生態跳島（與公設組合作）</p></div></div></div></section>
+<section class="fig apxs" data-owner="黃漢琳"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？</span></div><h2 class="sm">河道是穿過建成區唯一的低阻力帶</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m15" class="map"></div><div class="ctl" id="m15c"></div><div class="lg" id="m15l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-2　大里、太平生態阻力面（10 m 網格）</b>｜資料來源：國土利用現況調查（109–110 年）；阻力值為課堂教學設定</p></div>
+<div class="R"><div class="num"><b>72%</b><span>低阻力（1–5）面積占比</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>高阻力集中在山麓線以西</li><li>大里溪、頭汴坑溪、草湖溪從山區伸進市區</li><li>太平山區道路把森林切成 1,307 塊</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>平原上除了河道，幾乎沒有可以穿越的通道</p></div>
+<div class="card grn"><h5>對策</h5><p>把河道當作生態廊道的骨幹經營</p></div></div></div></section>
+<section class="fig apxs" data-owner="黃漢琳"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？</span></div><h2 class="sm">長廊道都沿河道走，斷點都在道路上</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="m16" class="map"></div><div class="ctl" id="m16c"></div><div class="lg" id="m16l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-3　大里、太平生態廊道與斷點</b>｜資料來源：國土利用現況調查（109–110 年）、OSM 道路（2026 年 11 月）；阻力值為課堂教學設定</p></div>
+<div class="R"><div class="num"><b>250 m</b><span>勤益里斷點中屬於道路的長度（全長 614 m）</span></div>
+<h4 class="teal">這張圖告訴我們什麼</h4><ul><li>核心區 2 處 5,495 ha、跳島 57 處、廊道 28 條 17.5 km</li><li>最長廊道 5.1 km，69% 走在河道上</li><li>最急斷點：核心區往坪林森林公園</li></ul>
+<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>廊道斷點都在道路上，距離短但最難通過</p></div>
+<div class="card grn"><h5>對策</h5><p>斷點列為現地調查點，評估橋下空間、綠帶或生態通道（與交通組合作）</p></div></div></div></section>
+</div>
+<div id="laser"></div>
+<div id="nav"><button id="bp">◀</button><button id="bn">▶</button><button id="bf">全螢幕</button><button id="bl">雷射筆 L</button></div>
+<div id="help">左鍵下一頁、右鍵上一頁｜← → 換頁｜L 雷射筆｜F 全螢幕</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){const st=document.getElementById('stage');const msg=document.createElement('div');msg.id='loadmsg';msg.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#fff;font:600 18px sans-serif;z-index:9999;background:#143d59;padding:14px 22px;border-radius:8px';msg.textContent='載入地圖資料中…';document.body.appendChild(msg);
+fetch('data.json').then(r=>{const n=+r.headers.get('content-length')||0;return r.json()}).then(D=>{msg.remove();
+
+const stage=document.getElementById('stage'),secs=[...document.querySelectorAll('section')];
+secs.forEach((s,i)=>{if(i){const d=document.createElement('div');d.className='pg';d.textContent=i+1;s.appendChild(d)}});
+function fit(){const mob=innerWidth<900||innerHeight>innerWidth*1.05;document.documentElement.classList.toggle('mob',mob);const w=mob?innerWidth*100/52:Math.min(innerWidth,innerHeight*16/9);document.documentElement.style.fontSize=(w/100)+'px';Object.values(M).forEach(m=>m.map&&m.map.invalidateSize())}
+let cur=0;const M={};
+const SEL=[['.bar',''],['h1',''],['.sub',''],['.cv-foot p',''],['.hd',''],['h2',''],['.lead',''],['.goal',''],['.qc',''],['.st',''],['.mhead',''],['.fhd',''],['.fql','l'],['.fr','r'],['.fnote',''],['.lead2',''],['.mrow','l'],['.src',''],['h4',''],['section>ul li','l'],['.figbox','z'],['.mapbox','z'],['.cap',''],['.num','r'],['.core','r'],['.R h4','r'],['.R li','r'],['.R .card','r'],['.tbl tr','l'],['.two.eq>.card',''],['.blk',''],['.card.big li','']];
+secs.forEach(sec=>{let i=0;const seen=new Set();sec.querySelectorAll('*').forEach(el=>{for(const [q,c] of SEL){if(el.matches(q)&&!seen.has(el)){seen.add(el);el.classList.add('a');if(c)el.classList.add(c);el.style.setProperty('--d',i++);break}}})});
+
+const STN=['緒論','藍綠現況','河岸連結','延伸分析','空間構想','課題對策','敏感度','結論'];
+const CH={'第一章':0,'第二章':1,'第三章':2,'延伸分':3,'第五章':4,'第四章':5,'第六章':6};
+const stOf=secs.map((s,i)=>{if(i===0||s.classList.contains('apxs'))return -1;if(s.dataset.concl)return 7;const c=s.querySelector('.chip');return c?CH[c.textContent.slice(0,3)]??0:0});
+const metro=document.getElementById('metro');
+STN.forEach((n,k)=>{const d=document.createElement('div');d.className='stn';d.style.left=(1.5+k*(98.5-1.5)/(STN.length-1))+'%';d.innerHTML='<div class="dot"></div><div class="lb">'+n+'</div>';
+ d.onclick=e=>{e.stopPropagation();const j=stOf.indexOf(k);if(j>=0)show(j)};metro.appendChild(d)});
+function metroUpd(){const k=stOf[cur];metro.classList.toggle('off',k<0);if(k<0)return;
+ metro.querySelectorAll('.stn').forEach((d,j)=>{d.classList.toggle('past',j<k);d.classList.toggle('now',j===k)});
+ metro.querySelector('.done').style.width='calc('+(k*(97/(STN.length-1)))+'% )'}
+function countUp(sec){sec.querySelectorAll('.num b').forEach(b=>{if(!b.dataset.t)b.dataset.t=b.textContent;const t=b.dataset.t,m=t.match(/[\d,]+(\.\d+)?/);if(!m)return;
+ const tgt=parseFloat(m[0].replace(/,/g,'')),dec=(m[1]||'').length-(m[1]?1:0),t0=performance.now(),D=900;
+ (function f(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);b.textContent=t.replace(m[0],(tgt*e).toLocaleString('en',{minimumFractionDigits:dec,maximumFractionDigits:dec}));if(k<1)requestAnimationFrame(f)})(t0)})}
+
+function show(i){const prev=cur;cur=Math.max(0,Math.min(secs.length-1,i));const fw=cur>=prev;
+ secs.forEach((s,k)=>{s.classList.toggle('back',fw?k<cur:k>cur);if(k!==cur){s.classList.remove('on','in')}});
+ const S=secs[cur];S.classList.add('on');metroUpd();S.classList.remove('in');void S.offsetWidth;requestAnimationFrame(()=>{S.classList.add('in');setTimeout(()=>countUp(S),350)});
+ document.getElementById('prog').style.width=((cur+1)/secs.length*100)+'%';
+ const mb=secs[cur].querySelector('.map');if(mb){const m=M[mb.id];if(!m.map)m.init();else{m.map.invalidateSize()}setTimeout(()=>m.map.invalidateSize(),700)}
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+addEventListener('keydown',ev=>{const tg=ev.target.tagName;if(tg==='SELECT'||(tg==='INPUT'&&ev.key.startsWith('Arrow')))return;
+ const k=ev.key;if(['ArrowRight','PageDown',' ','Enter'].includes(k)){ev.preventDefault();show(cur+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){ev.preventDefault();show(cur-1)}
+ else if(k==='Home')show(0);else if(k==='End')show(secs.length-1);
+ else if(k==='l'||k==='L')laser();else if(k==='f'||k==='F')fs()});
+function laser(){document.body.classList.toggle('laser')}
+function fs(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+const lz=document.getElementById('laser');addEventListener('mousemove',e=>{lz.style.left=e.clientX+'px';lz.style.top=e.clientY+'px'});
+bp.onclick=e=>{e.stopPropagation();show(cur-1)};
+const NOCLICK='#metro,.mapbox,.ctl,.lg,#nav,button,input,select,a,.leaflet-container';
+addEventListener('click',e=>{if(COARSE||e.button!==0||e.target.closest(NOCLICK))return;show(cur+1)});
+addEventListener('contextmenu',e=>{if(e.target.closest(NOCLICK))return;e.preventDefault();show(cur-1)});
+bn.onclick=e=>{e.stopPropagation();show(cur+1)};bf.onclick=fs;bl.onclick=laser;
+// ---------- maps ----------
+function base(id){const map=L.map(id,{zoomControl:true,keyboard:false,attributionControl:false,preferCanvas:true,zoomSnap:.25,minZoom:10,maxZoom:17});
+ const area=L.geoJSON(D.area);map.fitBounds(area.getBounds(),{padding:[10,10]});map.setMaxBounds(area.getBounds().pad(.6));
+ L.geoJSON(D.vill,{style:{color:'#c9cfd4',weight:.6,fillColor:'#fbfbf9',fillOpacity:1}}).addTo(map);
+ L.geoJSON(D.road,{style:f=>({color:'#b5b5b5',weight:f.properties.fclass.startsWith('motorway')?2.2:1.2})}).addTo(map);
+ L.geoJSON(D.water,{style:{color:'#9cc3dc',weight:.7}}).addTo(map);
+ L.geoJSON(D.river,{style:{color:'#5b9fd0',weight:2}}).addTo(map);
+ L.geoJSON(D.town,{style:{color:'#555',weight:1.6,fill:false,dashArray:'6 4'},interactive:false}).addTo(map);
+ const lab=[['大里區',24.095,120.682],['太平區',24.12,120.76]];lab.forEach(([t,a,b])=>L.marker([a,b],{icon:L.divIcon({className:'',html:`<div style="font-weight:700;font-size:15px;color:#333;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap">${t}</div>`}),interactive:false}).addTo(map));
+ return map}
+const RC={'連續':'#2e7d4a','部分':'#e0a100','斷裂':'#d0342c'};
+
+M.mapR={init(){const map=this.map=base('mapR');
+ L.geoJSON(D.zone,{style:{color:'#d08a2e',weight:1,fillColor:'#f3c37a',fillOpacity:.45},interactive:false}).addTo(map);
+ L.geoJSON(D.town,{style:{color:'#143d59',weight:2.5,fill:false},interactive:false}).addTo(map);
+ L.geoJSON(D.river,{style:{color:'#2f7fc0',weight:3},onEachFeature:(f,l)=>l.bindTooltip(f.properties.RIVER,{sticky:true})}).addTo(map);
+ L.geoJSON(D.vill,{style:{weight:0,fillOpacity:0},onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.TOWNNAME} ${p.VILLNAME}</b><br>人口 ${(+p.POP).toLocaleString()} 人`,{sticky:true})}}).addTo(map);
+ document.getElementById('mapRl').innerHTML='<i style="background:#f3c37a"></i>都市計畫區（約 16%）<br><i style="background:#fbfbf9;border:1px solid #c9cfd4"></i>非都市土地（約 84%）<br><i style="background:#2f7fc0"></i>主要河川（滑鼠移上看名稱）'}};
+const _bt=L.Layer.prototype.bindTooltip;L.Layer.prototype.bindTooltip=function(c,o){_bt.call(this,c,o);if(!this._tapTip){this._tapTip=1;this.on('click',e=>{if(this.openTooltip&&e.latlng)this.openTooltip(e.latlng)})}return this};
+// ---------- shared helpers ----------
+function tip(l,h){l.bindTooltip(h,{sticky:true})}
+function legend(id,items,note){const el=document.getElementById(id+'l');if(!el)return;
+ el.innerHTML=items.map(([c,t,k])=>k==='line'?`<i style="height:.25rem;background:${c}"></i>${t}`:k==='dot'?`<i style="border-radius:50%;width:.8rem;height:.8rem;background:${c}"></i>${t}`:k==='ol'?`<i style="background:transparent;border:2px dashed ${c}"></i>${t}`:`<i style="background:${c}"></i>${t}`).join('<br>')+(note?`<br><span style="color:#6b7278">${note}</span>`:'')}
+function ctl(id,html){const c=document.getElementById(id+'c');if(c)c.innerHTML=html;return c}
+function toggles(id,map,Ly){const c=ctl(id,'<b>圖層</b>'+Object.keys(Ly).map(k=>`<label><input type="checkbox" data-k="${k}" checked> ${k}</label>`).join(''));
+ c.querySelectorAll('input').forEach(x=>x.onchange=()=>{x.checked?Ly[x.dataset.k].addTo(map):map.removeLayer(Ly[x.dataset.k])});Object.values(Ly).forEach(l=>l.addTo(map))}
+function lbl(map,t,ll,size){L.marker(ll,{icon:L.divIcon({className:'',html:`<div style="font-weight:700;font-size:${size||14}px;color:#333;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap">${t}</div>`}),interactive:false}).addTo(map)}
+function baseC(id){ // 大里溪集水區底圖
+ const map=L.map(id,{zoomControl:true,keyboard:false,attributionControl:false,preferCanvas:true,zoomSnap:.25,minZoom:9,maxZoom:17,tap:true});
+ const c=L.geoJSON(D.catch,{style:{color:'#555',weight:1.5,fillColor:'#fbfbf9',fillOpacity:1}}).addTo(map);
+ map.fitBounds(c.getBounds(),{padding:[8,8]});map.setMaxBounds(c.getBounds().pad(.5));
+ L.geoJSON(D.vill,{style:{color:'#dde1e4',weight:.5,fill:false},interactive:false}).addTo(map);
+ L.geoJSON(D.road,{style:{color:'#c4c4c4',weight:1},interactive:false}).addTo(map);
+ L.geoJSON(D.rwater,{style:{stroke:false,fillColor:'#a9cde6',fillOpacity:.9},interactive:false}).addTo(map);
+ L.geoJSON(D.rpoly,{style:{color:'#6aa9d6',weight:.6,fillColor:'#7fb7e0',fillOpacity:.9},interactive:false}).addTo(map);
+ L.geoJSON(D.area,{style:{color:'#143d59',weight:1.6,dashArray:'6 4',fill:false},interactive:false}).addTo(map);
+ lbl(map,'大里區',[24.095,120.682]);lbl(map,'太平區',[24.13,120.77]);
+ return map}
+const U=D.unit.features;
+function units(map,colorFn,tipFn,filt){return L.geoJSON({type:'FeatureCollection',features:filt?U.filter(filt):U},{style:f=>{const c=colorFn(f.properties);return {color:c,weight:.6,fillColor:c,fillOpacity:c==='#cfd4d8'?.5:.9}},onEachFeature:(f,l)=>tip(l,tipFn(f.properties))}).addTo(map)}
+const NC={'自然':'#2e8b3e','半自然':'#f2c230','人工':'#d0342c'};
+const uTip=p=>`<b>${p.RIVER}｜單元 ${p.UID}</b><br>自然度 ${p.NAT_W??'—'}%（${p.CLS_W??'不分級'}）<br>${p.SEG||''}`;
+function choro(id,mode){const map=base(id);
+ const bins={GREEN_R:[[5,'#f3f7e9','< 5%'],[20,'#c8e2a8','5–20%'],[40,'#8cc56d','20–40%'],[60,'#4f9a45','40–60%'],[1e9,'#1f6b30','≥ 60%']],
+  PARK_PC:[[1e-9,'#7f0000','0'],[1,'#d7301f','< 1 m²'],[3,'#fc8d59','1–3 m²'],[5,'#fdd49e','3–5 m²'],[1e9,'#41ab5d','≥ 5 m²']]}[mode];
+ const col=p=>{for(const [t,c] of bins)if(+p[mode]<t)return c};const n={};
+ L.geoJSON(D.vill,{style:f=>({color:'#fff',weight:.8,fillColor:col(f.properties),fillOpacity:.9}),onEachFeature:(f,l)=>{const p=f.properties;const c=col(p);n[c]=n[c]||{c:0,p:0};n[c].c++;n[c].p+=+p.POP;
+  tip(l,`<b>${p.TOWNNAME} ${p.VILLNAME}</b><br>人口 ${(+p.POP).toLocaleString()}<br>綠覆率 ${(+p.GREEN_R).toFixed(1)}%<br>每人公園綠地 ${(+p.PARK_PC).toFixed(2)} m²`)}}).addTo(map);
+ legend(id,bins.map(([t,c,lab])=>[c,`${lab}｜${(n[c]||{c:0}).c} 里｜${((n[c]||{p:0}).p/1e4).toFixed(1)} 萬人`]),'點選或移到村里看數值');return map}
+// ---------- per-figure maps ----------
+M.m4={init(){const map=this.map=base('m4');const GC={'森林':'#2f7d32','農地':'#b9d77a','公園綠地':'#e0409a'};
+ toggles('m4',map,{'綠帶':L.geoJSON(D.green,{style:f=>({stroke:false,fillColor:GC[f.properties.G_TYPE],fillOpacity:.85}),interactive:false}),
+  '綠網保育軸帶':L.geoJSON(D.axis,{style:{color:'#b07a1e',weight:1.5,dashArray:'4 3',fillColor:'#d9a441',fillOpacity:.3},onEachFeature:(f,l)=>tip(l,f.properties.AX_NAME||'保育軸帶')}),
+  '綠網關注區域':L.geoJSON(D.focus,{style:{color:'#6b4fa0',weight:2,dashArray:'7 4',fill:false},onEachFeature:(f,l)=>tip(l,'關注區域 '+(f.properties.FC_NAME||''))})});
+ legend('m4',[['#2f7d32','森林 5,785 ha'],['#b9d77a','農地 3,901 ha'],['#e0409a','公園綠地 99 ha'],['#d9a441','綠網保育軸帶 3,030 ha'],['#6b4fa0','綠網關注區域（西四）','ol']])}};
+M.m5={init(){this.map=choro('m5','GREEN_R')}};
+M.m6={init(){this.map=choro('m6','PARK_PC')}};
+M.m9={init(){const map=this.map=base('m9');
+ L.geoJSON(D.zone,{style:{color:'#d08a2e',weight:.8,fillColor:'#f3c37a',fillOpacity:.25},interactive:false}).addTo(map);
+ const GC={'森林':'#2f7d32','農地':'#9cc94f','公園綠地':'#e0409a'};
+ L.geoJSON(D.gbuild,{style:f=>({color:GC[f.properties.G_TYPE],weight:1.2,fillColor:GC[f.properties.G_TYPE],fillOpacity:.9}),onEachFeature:(f,l)=>tip(l,`${f.properties.G_TYPE}｜${f.properties.ZONE}`)}).addTo(map);
+ legend('m9',[['#f3c37a','都市計畫區'],['#9cc94f','可建築分區內的農地 137 ha'],['#2f7d32','可建築分區內的森林 38 ha'],['#e0409a','可建築分區內的公園綠地 5 ha']],'放大看大里里、東昇里、東和里')}};
+M.m15={init(){const map=this.map=base('m15');map.createPane('rast').style.zIndex=410;map.createPane('top').style.zIndex=420;L.imageOverlay(D.resist.png,D.resist.b,{opacity:.92,pane:'rast'}).addTo(map);
+ L.geoJSON(D.town,{pane:'top',style:{color:'#143d59',weight:1.5,fill:false},interactive:false}).addTo(map);L.geoJSON(D.river,{pane:'top',renderer:L.svg({pane:'top'}),style:{color:'#1f5fa0',weight:1.5},interactive:false}).addTo(map);
+ legend('m15',[['#1a5e2d','1 森林'],['#4caf50','3 公園綠地'],['#d9e89b','5 農地、草生地、河道'],['#fdd078','30 農業設施、堤防、裸露地'],['#f48c3c','50 一般道路'],['#d63c28','60 公共、遊憩設施'],['#6e0a14','100 建築、主要道路、鐵路']],'阻力值為課堂教學設定')}};
+M.m16={init(){const map=this.map=base('m16');
+ L.geoJSON(D.node,{style:f=>({color:f.properties.N_TYPE==='核心區'?'#0b3d1a':'#2e7d4a',weight:1,fillColor:f.properties.N_TYPE==='核心區'?'#2f7d32':'#7cc47f',fillOpacity:.55}),onEachFeature:(f,l)=>tip(l,`${f.properties.N_TYPE}｜${(+f.properties.HAB_HA).toFixed(1)} ha`)}).addTo(map);
+ const GC={'暢通':['#7b3fa0',null],'短斷點':['#f08a00','6 4'],'長斷點':['#d0342c','6 4']};
+ L.geoJSON(D.cor,{style:f=>({color:GC[f.properties.GRADE][0],weight:3.5,dashArray:GC[f.properties.GRADE][1]}),onEachFeature:(f,l)=>tip(l,`廊道 ${f.properties.C_ID}｜${Math.round(f.properties.LEN_M)} m｜${f.properties.GRADE}`)}).addTo(map);
+ L.geoJSON(D.gap,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6,color:'#fff',weight:1.5,fillColor:'#e8111a',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`斷點｜${f.properties.VILLNAME}｜${f.properties.GAP_M} m`)}).addTo(map);
+ legend('m16',[['#2f7d32','核心區（2 處）'],['#7cc47f','跳島（57 處）'],['#7b3fa0','廊道：暢通','line'],['#f08a00','廊道：短斷點','line'],['#d0342c','廊道：長斷點','line'],['#e8111a','斷點','dot']])}};
+M.m28={init(){const map=this.map=baseC('m28');
+ L.geoJSON(D.ra,{style:{color:'#3a86c8',weight:1,fillColor:'#9fd0f0',fillOpacity:.35},interactive:false}).addTo(map);
+ const RC={'區域內':'#1f6fb4','部分':'#8e6fd1','區域外':'#d0342c'};
+ units(map,p=>p.CLS_W==='人工'?RC[p.RA_CLS]:'#cfd4d8',p=>`<b>${p.RIVER}｜單元 ${p.UID}</b><br>${p.CLS_W??'不分級'}河岸｜河川區域：${p.RA_CLS}（${p.RA_PCT}%）`);
+ legend('m28',[['#9fd0f0','中央管河川區域（2026 年）'],['#1f6fb4','人工河岸：區域內 68'],['#8e6fd1','人工河岸：部分重疊 31'],['#d0342c','人工河岸：區域外 27'],['#cfd4d8','自然、半自然河岸']])}};
+M.m22={init(){const map=this.map=baseC('m22');units(map,p=>NC[p.CLS_W]||'#cfd4d8',uTip);
+ legend('m22',[[NC['自然'],'自然 108'],[NC['半自然'],'半自然 49'],[NC['人工'],'人工 126'],['#cfd4d8','幾乎全為河道，不分級 18']],'點選河岸單元看自然度')}};
+M.m23={init(){const map=this.map=baseC('m23');const SC={'山區源頭':'#3a6fd8','匯流段':'#8e44ad','盆地河段':'#f08a00'};
+ units(map,p=>SC[p.SEG]||'#cfd4d8',p=>uTip(p));
+ L.geoJSON(D.conf,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:8,color:'#1f4fa0',weight:3,fillColor:'#fff',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER} 山區平地交界｜交界處自然度 ${(+f.properties.NAT_3U).toFixed(0)}%`)}).addTo(map);
+ L.geoJSON(D.brk,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:7,color:'#fff',weight:1.5,fillColor:'#111',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`自然→人工斷點｜${f.properties.RIVER}｜${f.properties.SEG}`)}).addTo(map);
+ legend('m23',[['#3a6fd8','山區源頭'],['#8e44ad','匯流段'],['#f08a00','盆地河段'],['#1f4fa0','山區平地交界（點選看自然度）','dot'],['#111','自然→人工斷點（5 處）','dot']])}};
+M.m24={init(){const map=this.map=baseC('m24');const VC={'劣化':'#d0342c','不變':'#cfd4d8','改善':'#2e8b3e'};let mode='變化';
+ const lyr=units(map,p=>VC[p['變化']]||'#cfd4d8',p=>`<b>${p.RIVER}｜單元 ${p.UID}</b><br>2006 年：${p.CLS06??'—'}（${p.NAT06??'—'}%）<br>現況：${p.CLS_W??'—'}（${p.NAT_W??'—'}%）<br>${p['變化']||''}`);
+ const col=p=>mode==='變化'?(VC[p['變化']]||'#cfd4d8'):(NC[mode==='2006'?p.CLS06:p.CLS_W]||'#cfd4d8');
+ ctl('m24','<b>顯示</b><br><button data-m="2006">2006 年</button><button data-m="now">現況</button><button data-m="變化">兩期變化</button>').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();mode=b.dataset.m;lyr.setStyle(f=>{const c=col(f.properties);return {color:c,fillColor:c,fillOpacity:.9,weight:.6}});
+  legend('m24',mode==='變化'?[[VC['劣化'],'分級下降 109'],[VC['不變'],'維持 164'],[VC['改善'],'改善 5']]:[[NC['自然'],'自然'],[NC['半自然'],'半自然'],[NC['人工'],'人工']],mode==='2006'?'2006 年國土利用調查':mode==='now'?'現況（109–110 年）':'按按鈕切換 2006 年／現況')});
+ legend('m24',[[VC['劣化'],'分級下降 109'],[VC['不變'],'維持 164'],[VC['改善'],'改善 5']],'按按鈕切換 2006 年／現況')}};
+M.m25={init(){const map=this.map=baseC('m25');units(map,p=>NC[p.CLS_W]||'#cfd4d8',uTip);
+ const SC={'親水生態節點':'#1b9e77','待改善':'#e8590c','不臨河':'#9aa3aa'};
+ L.geoJSON(D.settle,{style:f=>({color:SC[f.properties['河岸關係']],weight:.5,fillColor:SC[f.properties['河岸關係']],fillOpacity:.75}),onEachFeature:(f,l)=>tip(l,`聚落｜${(+f.properties.AREA_HA).toFixed(1)} ha｜${f.properties['河岸關係']}`)}).addTo(map);
+ legend('m25',[['#1b9e77','親水生態節點 238 處'],['#e8590c','待改善聚落 153 處'],['#9aa3aa','不臨河 332 處'],[NC['自然'],'自然河岸','line'],[NC['人工'],'人工河岸','line']])}};
+M.m26={init(){const map=this.map=baseC('m26');units(map,p=>NC[p.CLS_W]||'#cfd4d8',uTip);
+ L.geoJSON(D.herit,{pointToLayer:(f,ll)=>{const n=+f.properties.NEAR_DIST<=600;return L.circleMarker(ll,{radius:n?9:6,color:'#fff',weight:2,fillColor:n?'#8e24aa':'#c39bd3',fillOpacity:1})},
+  onEachFeature:(f,l)=>tip(l,`<b>${f.properties['名稱']}</b><br>${f.properties['種類']}｜距河岸 ${Math.round(f.properties.NEAR_DIST)} m`)}).addTo(map);
+ legend('m26',[['#8e24aa','距河岸 600 m 內（5 處）','dot'],['#c39bd3','需支線連接','dot'],[NC['自然'],'自然河岸','line'],[NC['人工'],'人工河岸','line']],'點選紫點看名稱')}};
+M.m20={init(){const map=this.map=base('m20');
+ const Ly={'農地':L.geoJSON({type:'FeatureCollection',features:D.green.features.filter(f=>f.properties.G_TYPE==='農地')},{style:{stroke:false,fillColor:'#d6e8a8',fillOpacity:.9},interactive:false}),
+  '核心區':L.geoJSON({type:'FeatureCollection',features:D.node.features.filter(f=>f.properties.N_TYPE==='核心區')},{style:{color:'#2e7d4a',weight:1,fillColor:'#7fb98a',fillOpacity:.5},interactive:false}),
+  '坡地災害潛勢':L.geoJSON(D.slope,{style:{color:'#8b5a2b',weight:.6,fillColor:'#c08a4a',fillOpacity:.45},interactive:false}),
+  '淹水 ≥ 0.5 m':L.geoJSON(D.flood,{style:{color:'#1f5fa0',weight:1,fillColor:'#2f7fc0',fillOpacity:.85},onEachFeature:(f,l)=>tip(l,'24 小時 650 mm 淹水 ≥ 0.5 m')}),
+  '灌排渠道':L.geoJSON(D.canal,{style:{color:'#f08a00',weight:2},interactive:false})};
+ toggles('m20',map,Ly);
+ document.getElementById('m20c').innerHTML+='<b>跳到</b><br><button id="m20g">夏田里</button>';
+ document.getElementById('m20c').querySelectorAll('input').forEach(x=>x.onchange=()=>{x.checked?Ly[x.dataset.k].addTo(map):map.removeLayer(Ly[x.dataset.k])});
+ m20g.onclick=e=>{e.stopPropagation();map.flyToBounds(L.geoJSON(D.flood).getBounds().pad(.3),{maxZoom:15,duration:1})};
+ legend('m20',[['#d6e8a8','農地'],['#7fb98a','核心區（E6）'],['#c08a4a','坡地災害潛勢（W12）'],['#2f7fc0','淹水 ≥ 0.5 m（W12）'],['#f08a00','公告灌排渠道','line']])}};
+M.m30={init(){const map=this.map=baseC('m30');
+ const AC={'綠廊維護':'#2e8b3e','綠廊強化':'#9cc94f','綠廊修補':'#d0342c'};
+ const Ly={'保全區':L.geoJSON(D.keep,{style:{stroke:false,fillColor:'#5aa469',fillOpacity:.45},interactive:false}),
+  '示範流域':L.geoJSON(D.demo,{style:{color:'#7b52ab',weight:2,dashArray:'6 4',fillColor:'#b9a3e3',fillOpacity:.25},interactive:false}),
+  '串連軸線':L.geoJSON(D.unit,{style:f=>{const c=AC[f.properties['串連軸線']]||'#cfd4d8';return {color:c,weight:.6,fillColor:c,fillOpacity:.9}},onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER}｜${f.properties['串連軸線']||'河道'}`)}),
+  '工業緊貼河段':L.geoJSON(D.indus,{style:{color:'#5d4037',weight:2,fillColor:'#8d6e63',fillOpacity:.9},onEachFeature:(f,l)=>tip(l,'工業緊貼河段｜'+f.properties.RIVER)}),
+  '河川生態廊道':L.geoJSON(D.rcor,{style:{color:'#145a32',weight:2.5},interactive:false}),
+  '跨河串連節點':L.geoJSON(D.xnode,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#fff',weight:1.2,fillColor:'#f08a00',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,'跨河串連節點｜'+f.properties.RIVER)})};
+ toggles('m30',map,Ly);
+ legend('m30',[['#5aa469','保全區 1,823 ha'],['#b9a3e3','示範流域：頭汴坑溪'],['#2e8b3e','綠廊維護'],['#9cc94f','綠廊強化'],['#d0342c','綠廊修補（126 單元）'],['#8d6e63','工業緊貼河段 11 處'],['#f08a00','跨河串連節點 48 處','dot']])}};
+
+// A: 河岸連續性 + 門檻滑桿
+M.mapA={init(){const map=this.map=base('mapA');let hi=60,lo=30;
+ const cls=r=>r>=hi?'連續':r>=lo?'部分':'斷裂';
+ const lyr=L.geoJSON(D.seg,{style:f=>({color:RC[cls(f.properties.GR_R)],weight:5}),
+  onEachFeature:(f,l)=>l.bindTooltip(()=>`<b>${f.properties.RIVER} 第 ${f.properties.SEG_NO} 段</b><br>兩岸綠帶比例 ${f.properties.GR_R.toFixed(1)}%<br>判定：${cls(f.properties.GR_R)}`,{sticky:true})}).addTo(map);
+ const c=document.getElementById('mapAc');
+ c.innerHTML=`<b>E5 判定門檻（敏感度）</b><label>連續 ≥ <span id="vh">60</span>%<input id="rh" type="range" min="40" max="80" step="5" value="60"></label>
+ <label>斷裂 &lt; <span id="vl">30</span>%<input id="rl" type="range" min="15" max="45" step="5" value="30"></label>
+ <div class="cnt"><span style="background:${RC['連續']}" id="n1"></span><span style="background:${RC['部分']}" id="n2"></span><span style="background:${RC['斷裂']}" id="n3"></span></div>
+ <div style="font-size:.8rem;color:#6b7278;margin-top:.2rem">連續／部分／斷裂（共 106 段）</div><button id="rs">回到課堂門檻 60／30</button>`;
+ function upd(){hi=+rh.value;lo=Math.min(+rl.value,hi-5);rl.value=lo;vh.textContent=hi;vl.textContent=lo;
+  const n={'連續':0,'部分':0,'斷裂':0};D.seg.features.forEach(f=>n[cls(f.properties.GR_R)]++);
+  n1.textContent=n['連續'];n2.textContent=n['部分'];n3.textContent=n['斷裂'];lyr.setStyle(f=>({color:RC[cls(f.properties.GR_R)],weight:5}))}
+ rh.oninput=rl.oninput=upd;rs.onclick=()=>{rh.value=60;rl.value=30;upd()};upd();
+ document.getElementById('mapAl').innerHTML=`<i style="background:${RC['連續']}"></i>連續<br><i style="background:${RC['部分']}"></i>部分連續<br><i style="background:${RC['斷裂']}"></i>斷裂<br><span style="color:#6b7278">滑鼠移到河段看綠帶比例</span>`}};
+// B: 綜合網絡 圖層開關
+M.mapB={init(){const map=this.map=base('mapB');
+ const GC={'森林':'#2f7d32','農地':'#b9d77a','公園綠地':'#e0409a'};
+ const Ly={
+  '綠帶':L.geoJSON(D.green,{style:f=>({stroke:false,fillColor:GC[f.properties.G_TYPE],fillOpacity:.8}),interactive:false}),
+  '綠網保育軸帶':L.geoJSON(D.axis,{style:{color:'#b07a1e',weight:1.5,dashArray:'4 3',fillColor:'#d9a441',fillOpacity:.25},onEachFeature:(f,l)=>l.bindTooltip(f.properties.AX_NAME||'綠網保育軸帶',{sticky:true})}),
+  '藍帶':L.geoJSON(D.blue,{style:{stroke:false,fillColor:'#3a86c8',fillOpacity:.85},interactive:false}),
+  '核心區與跳島':L.geoJSON(D.node,{style:f=>({color:f.properties.N_TYPE==='核心區'?'#0b3d1a':'#1d6b38',weight:f.properties.N_TYPE==='核心區'?2:1,fillOpacity:0}),onEachFeature:(f,l)=>l.bindTooltip(`${f.properties.N_TYPE}｜${(+f.properties.HAB_HA).toFixed(1)} ha${f.properties.VILLNAME?'｜'+f.properties.VILLNAME:''}`,{sticky:true})}),
+  '河岸斷裂段':L.geoJSON({type:'FeatureCollection',features:D.seg.features.filter(f=>f.properties.CONT==='斷裂')},{style:{color:'#d0342c',weight:4,opacity:.9},onEachFeature:(f,l)=>l.bindTooltip(`${f.properties.RIVER} 第 ${f.properties.SEG_NO} 段｜綠帶 ${f.properties.GR_R.toFixed(1)}%`,{sticky:true})}),
+  '生態廊道':L.geoJSON(D.cor,{style:f=>({color:f.properties.GRADE==='暢通'?'#7b3fa0':'#7b3fa0',weight:3,dashArray:f.properties.GRADE==='暢通'?null:'6 4'}),onEachFeature:(f,l)=>l.bindTooltip(`廊道 ${f.properties.C_ID}｜${Math.round(f.properties.LEN_M)} m｜${f.properties.GRADE}`,{sticky:true})}),
+  '廊道斷點':L.geoJSON(D.gap,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6,color:'#fff',weight:1.5,fillColor:'#e8111a',fillOpacity:1}),onEachFeature:(f,l)=>l.bindTooltip(`斷點｜${f.properties.VILLNAME}｜${f.properties.GAP_M} m`)})};
+ Object.values(Ly).forEach(l=>l.addTo(map));
+ const c=document.getElementById('mapBc');
+ c.innerHTML='<b>圖層</b>'+Object.keys(Ly).map((k,i)=>`<label><input type="checkbox" data-k="${k}" checked> ${k}</label>`).join('')+
+ '<b>跳到</b><br><button id="g1">全區</button><button id="g2">勤益里斷點</button><button id="g3">頭汴坑溪</button>';
+ c.querySelectorAll('input').forEach(x=>x.onchange=()=>{x.checked?Ly[x.dataset.k].addTo(map):map.removeLayer(Ly[x.dataset.k]);Ly['廊道斷點'].bringToFront&&0});
+ const all=L.geoJSON(D.area).getBounds();g1.onclick=()=>map.flyToBounds(all,{padding:[10,10],duration:1});
+ const q=L.geoJSON({type:'FeatureCollection',features:D.gap.features.filter(f=>f.properties.VILLNAME==='勤益里')}).getBounds();
+ g2.onclick=()=>map.flyToBounds(q.pad(1.5),{maxZoom:16,duration:1.2});
+ const tb=L.geoJSON({type:'FeatureCollection',features:D.seg.features.filter(f=>f.properties.RIVER==='頭汴坑溪')}).getBounds();
+ g3.onclick=()=>map.flyToBounds(tb,{padding:[20,20],duration:1.2});
+ document.getElementById('mapBl').innerHTML='<i style="background:#2f7d32"></i>森林 <i style="background:#b9d77a"></i>農地 <i style="background:#e0409a"></i>公園<br><i style="background:#3a86c8"></i>藍帶 <i style="background:#d0342c"></i>河岸斷裂 <i style="background:#7b3fa0"></i>廊道（虛線＝有斷點）'}};
+// C: 村里 指標切換
+M.mapC={init(){const map=this.map=base('mapC');
+ const TY={'A':'#1f7a3a','B':'#8cc084','C':'#5b9bd5','D':'#e8743b'};
+ const bins={GREEN_R:[[5,'#f3f7e9','< 5%'],[20,'#c8e2a8','5–20%'],[40,'#8cc56d','20–40%'],[60,'#4f9a45','40–60%'],[1e9,'#1f6b30','≥ 60%']],
+  PARK_PC:[[1e-9,'#7f0000','0'],[1,'#d7301f','< 1 m²'],[3,'#fc8d59','1–3 m²'],[5,'#fdd49e','3–5 m²'],[1e9,'#41ab5d','≥ 5 m²']]};
+ let mode='BG_TYPE';
+ const col=p=>{if(mode==='BG_TYPE')return TY[p.BG_TYPE[0]];const v=p[mode];for(const [t,c] of bins[mode])if(v<t)return c;};
+ const lyr=L.geoJSON(D.vill,{style:f=>({color:'#fff',weight:.8,fillColor:col(f.properties),fillOpacity:.88}),
+  onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.TOWNNAME} ${p.VILLNAME}</b><br>人口 ${(+p.POP).toLocaleString()} 人<br>綠覆率 ${(+p.GREEN_R).toFixed(1)}%<br>每人公園綠地 ${(+p.PARK_PC).toFixed(2)} m²<br>類型：${p.BG_TYPE}`,{sticky:true});
+   l.on('mouseover',()=>l.setStyle({weight:3,color:'#143d59'}));l.on('mouseout',()=>l.setStyle({weight:.8,color:'#fff'}))}}).addTo(map);
+ const c=document.getElementById('mapCc');
+ c.innerHTML='<b>顯示指標</b><select id="sel"><option value="BG_TYPE">村里藍綠類型</option><option value="GREEN_R">綠覆率（圖 2-2）</option><option value="PARK_PC">每人公園綠地（圖 2-3）</option></select><div id="sm" style="margin-top:.3rem;font-size:.85rem"></div>';
+ const lg=document.getElementById('mapCl');
+ function upd(){mode=sel.value;lyr.setStyle(f=>({color:'#fff',weight:.8,fillColor:col(f.properties),fillOpacity:.88}));
+  let h='',n={};D.vill.features.forEach(f=>{const p=f.properties,k=mode==='BG_TYPE'?p.BG_TYPE:col(p);n[k]=n[k]||{c:0,pop:0};n[k].c++;n[k].pop+=+p.POP});
+  if(mode==='BG_TYPE'){h=Object.keys(n).sort().map(k=>`<i style="background:${TY[k[0]]}"></i>${k}｜${n[k].c} 里｜${(n[k].pop/1e4).toFixed(1)} 萬人`).join('<br>')}
+  else h=bins[mode].map(([t,c,lab])=>`<i style="background:${c}"></i>${lab}｜${(n[c]||{c:0}).c} 里｜${((n[c]||{pop:0}).pop/1e4).toFixed(1)} 萬人`).join('<br>');
+  lg.innerHTML=h;sm.textContent='滑鼠移到村里看詳細數值'}
+ sel.onchange=upd;upd()}};
+
+const COARSE=matchMedia('(pointer:coarse)').matches;
+if(!document.documentElement.requestFullscreen){const f=document.getElementById('bf');if(f)f.style.display='none'}
+let tx=0,ty=0,tOK=false;
+addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOK=!e.target.closest('.mapbox,.ctl,.lg,.tbl,#nav,select,input')},{passive:true});
+addEventListener('touchend',e=>{if(!tOK)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1))},{passive:true});
+if(COARSE)help.textContent='左右滑動換頁｜點地圖看數值｜雙指縮放地圖';
+setTimeout(()=>help.style.opacity=0,6000);addEventListener('resize',fit);fit();let h0=1;try{h0=parseInt(location.hash.slice(1))||1}catch(e){}show(h0-1);
+
+}).catch(e=>{msg.textContent='地圖資料載入失敗，請重新整理'})})();
+</script><div id="modes"><a href="index.html">首頁</a><a href="map.html">互動地圖</a><a href="report.html">報告書</a></div></body></html>

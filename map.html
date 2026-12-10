@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>互動地圖｜大里、太平藍綠系統</title>
+<style>/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+</style>
+<style>
+:root{--navy:#143d59;--teal:#2a7f8f;--grey:#6b7278;--line:#d5dbe0;--light:#eef3f6}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:#222b33}
+#map{position:fixed;inset:0;background:#f7f8f6}
+#top{position:fixed;left:0;right:0;top:0;z-index:1000;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;font-size:15px}
+#top a{color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:6px;white-space:nowrap}
+#top b{font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tg{border:0;background:var(--teal);color:#fff;font:inherit;padding:6px 12px;border-radius:6px}
+#map{top:calc(44px + env(safe-area-inset-top))}
+#panel{position:fixed;z-index:1000;right:10px;top:calc(56px + env(safe-area-inset-top));width:290px;max-height:calc(100% - 80px);overflow:auto;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#panel.hide{display:none}
+#panel h4{margin:10px 0 4px;color:var(--teal);font-size:14px}
+#panel label{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}
+#panel input[type=checkbox]{width:18px;height:18px}
+#panel select{width:100%;font:inherit;font-size:15px;padding:5px;margin:2px 0 6px}
+.jump button{font:inherit;font-size:13px;margin:3px 4px 0 0;padding:6px 10px;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:6px}
+#lg{position:fixed;z-index:999;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:min(330px,70vw);max-height:42vh;overflow:auto;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.6}
+#lg:empty{display:none}#lg i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle}
+#lg .t{font-weight:700;color:var(--navy);margin-top:4px}
+.leaflet-tooltip{font-family:inherit;font-size:13px}
+@media(max-width:700px){#panel{left:0;right:0;width:auto;top:auto;bottom:0;max-height:48vh;border-radius:14px 14px 0 0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}#lg{bottom:auto;top:calc(54px + env(safe-area-inset-top));max-height:30vh}}
+</style></head><body>
+<div id="top"><a href="index.html">← 首頁</a><b>互動地圖｜大里、太平藍綠系統</b><button id="tg">圖層</button></div>
+<div id="map"></div><div id="panel"></div><div id="lg"></div>
+<div id="ld" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2000;background:#143d59;color:#fff;padding:14px 22px;border-radius:8px;font-weight:700">載入地圖資料中…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+fetch('data.json').then(r=>r.json()).then(D=>{document.getElementById('ld').remove();
+const map=L.map('map',{preferCanvas:true,zoomSnap:.25,minZoom:9,maxZoom:17,attributionControl:false});
+const tipBind=(l,h)=>{l.bindTooltip(h,{sticky:true});l.on('click',e=>l.openTooltip(e.latlng))};
+const G=(fc,o)=>L.geoJSON(fc,o);
+const FC=f=>({type:'FeatureCollection',features:f});
+const catchB=G(D.catch).getBounds(),areaB=G(D.area).getBounds();
+map.fitBounds(areaB,{padding:[10,10]});map.setMaxBounds(catchB.pad(.6));
+// base
+G(D.catch,{style:{color:'#777',weight:1.2,fillColor:'#fbfbf9',fillOpacity:1},interactive:false}).addTo(map);
+G(D.road,{style:{color:'#c4c4c4',weight:1},interactive:false}).addTo(map);
+G(D.water,{style:{color:'#9cc3dc',weight:.7},interactive:false}).addTo(map);
+G(D.river,{style:{color:'#5b9fd0',weight:2},onEachFeature:(f,l)=>tipBind(l,f.properties.RIVER)}).addTo(map);
+G(D.town,{style:{color:'#143d59',weight:1.8,dashArray:'6 4',fill:false},interactive:false}).addTo(map);
+[['大里區',24.095,120.682],['太平區',24.13,120.77]].forEach(([t,a,b])=>L.marker([a,b],{icon:L.divIcon({className:'',html:`<div style="font-weight:700;font-size:15px;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap">${t}</div>`}),interactive:false}).addTo(map));
+map.createPane('rast').style.zIndex=405;
+const NC={'自然':'#2e8b3e','半自然':'#f2c230','人工':'#d0342c'};
+// village modes
+const VB={GREEN_R:[[5,'#f3f7e9','< 5%'],[20,'#c8e2a8','5–20%'],[40,'#8cc56d','20–40%'],[60,'#4f9a45','40–60%'],[1e9,'#1f6b30','≥ 60%']],
+ PARK_PC:[[1e-9,'#7f0000','0'],[1,'#d7301f','< 1 m²'],[3,'#fc8d59','1–3 m²'],[5,'#fdd49e','3–5 m²'],[1e9,'#41ab5d','≥ 5 m²']]};
+const TY={'A':'#1f7a3a','B':'#8cc084','C':'#5b9bd5','D':'#e8743b'};
+let vmode='none';
+const vcol=p=>{if(vmode==='BG_TYPE')return TY[p.BG_TYPE[0]];for(const [t,c] of VB[vmode])if(+p[vmode]<t)return c};
+const vill=G(D.vill,{style:{weight:0,fillOpacity:0},onEachFeature:(f,l)=>{const p=f.properties;tipBind(l,`<b>${p.TOWNNAME} ${p.VILLNAME}</b><br>人口 ${(+p.POP).toLocaleString()}<br>綠覆率 ${(+p.GREEN_R).toFixed(1)}%<br>每人公園綠地 ${(+p.PARK_PC).toFixed(2)} m²<br>${p.BG_TYPE}`)}}).addTo(map);
+function setV(m){vmode=m;vill.setStyle(f=>m==='none'?{weight:0,fillOpacity:0}:{color:'#fff',weight:.8,fillColor:vcol(f.properties),fillOpacity:.85});leg()}
+// unit modes
+let umode='none';
+const UM={CLS_W:p=>NC[p.CLS_W],SEG:p=>({'山區源頭':'#3a6fd8','匯流段':'#8e44ad','盆地河段':'#f08a00'})[p.SEG],'變化':p=>({'劣化':'#d0342c','不變':'#b8bec4','改善':'#2e8b3e'})[p['變化']],
+ RA:p=>p.CLS_W==='人工'?({'區域內':'#1f6fb4','部分':'#8e6fd1','區域外':'#d0342c'})[p.RA_CLS]:'#cfd4d8','串連軸線':p=>({'綠廊維護':'#2e8b3e','綠廊強化':'#9cc94f','綠廊修補':'#d0342c'})[p['串連軸線']]};
+const units=G(D.unit,{style:{weight:0,fillOpacity:0},onEachFeature:(f,l)=>{const p=f.properties;tipBind(l,`<b>${p.RIVER}｜單元 ${p.UID}</b><br>自然度 ${p.NAT_W??'—'}%（${p.CLS_W??'不分級'}）<br>2006 年：${p.CLS06??'—'}｜${p['變化']||''}<br>${p.SEG||''}｜河川區域：${p.RA_CLS||'—'}<br>${p['串連軸線']||''}`)}}).addTo(map);
+function setU(m){umode=m;units.setStyle(f=>{if(m==='none')return {weight:0,fillOpacity:0};const c=UM[m](f.properties)||'#cfd4d8';return {color:c,weight:.6,fillColor:c,fillOpacity:.9}});leg()}
+const GC={'森林':'#2f7d32','農地':'#b9d77a','公園綠地':'#e0409a'};
+const CR={'暢通':['#7b3fa0',null],'短斷點':['#f08a00','6 4'],'長斷點':['#d0342c','6 4']};
+const dot=(c,r)=>(f,ll)=>L.circleMarker(ll,{radius:r||6,color:'#fff',weight:1.5,fillColor:c,fillOpacity:1});
+const LY={
+ '都市計畫區':[()=>G(D.zone,{style:{color:'#d08a2e',weight:.8,fillColor:'#f3c37a',fillOpacity:.35},interactive:false}),[['#f3c37a','都市計畫區']]],
+ '綠帶':[()=>G(D.green,{style:f=>({stroke:false,fillColor:GC[f.properties.G_TYPE],fillOpacity:.8}),interactive:false}),[['#2f7d32','森林'],['#b9d77a','農地'],['#e0409a','公園綠地']]],
+ '可建築分區內綠帶':[()=>G(D.gbuild,{style:f=>({color:GC[f.properties.G_TYPE],weight:1.2,fillColor:GC[f.properties.G_TYPE],fillOpacity:.9}),onEachFeature:(f,l)=>tipBind(l,`${f.properties.G_TYPE}｜${f.properties.ZONE}`)}),[['#9cc94f','可建築分區內綠帶 180 ha']]],
+ '綠網保育軸帶':[()=>G(D.axis,{style:{color:'#b07a1e',weight:1.5,dashArray:'4 3',fillColor:'#d9a441',fillOpacity:.3},onEachFeature:(f,l)=>tipBind(l,f.properties.AX_NAME||'保育軸帶')}),[['#d9a441','綠網保育軸帶']]],
+ '藍帶':[()=>G(D.blue,{style:{stroke:false,fillColor:'#3a86c8',fillOpacity:.85},interactive:false}),[['#3a86c8','藍帶 551.6 ha']]],
+ '灌排渠道':[()=>G(D.canal,{style:{color:'#f08a00',weight:2},interactive:false}),[['#f08a00','公告灌排渠道']]],
+ '河岸連續性':[()=>G(D.seg,{style:f=>({color:{'連續':'#2e7d4a','部分':'#e0a100','斷裂':'#d0342c'}[f.properties.CONT],weight:5}),onEachFeature:(f,l)=>tipBind(l,`${f.properties.RIVER} 第 ${f.properties.SEG_NO} 段｜綠帶 ${f.properties.GR_R.toFixed(1)}%｜${f.properties.CONT}`)}),[['#2e7d4a','河段：連續'],['#e0a100','河段：部分連續'],['#d0342c','河段：斷裂']]],
+ '阻力面':[()=>L.imageOverlay(D.resist.png,D.resist.b,{opacity:.85,pane:'rast'}),[['#1a5e2d','阻力 1'],['#d9e89b','阻力 5'],['#fdd078','阻力 30'],['#f48c3c','阻力 50'],['#6e0a14','阻力 100']]],
+ '棲地節點':[()=>G(D.node,{style:f=>({color:'#1d6b38',weight:1,fillColor:f.properties.N_TYPE==='核心區'?'#2f7d32':'#7cc47f',fillOpacity:.5}),onEachFeature:(f,l)=>tipBind(l,`${f.properties.N_TYPE}｜${(+f.properties.HAB_HA).toFixed(1)} ha`)}),[['#2f7d32','核心區'],['#7cc47f','跳島']]],
+ '生態廊道與斷點':[()=>L.featureGroup([G(D.cor,{style:f=>({color:CR[f.properties.GRADE][0],weight:3.5,dashArray:CR[f.properties.GRADE][1]}),onEachFeature:(f,l)=>tipBind(l,`廊道 ${f.properties.C_ID}｜${Math.round(f.properties.LEN_M)} m｜${f.properties.GRADE}`)}),G(D.gap,{pointToLayer:dot('#e8111a'),onEachFeature:(f,l)=>tipBind(l,`斷點｜${f.properties.VILLNAME}｜${f.properties.GAP_M} m`)})]),[['#7b3fa0','廊道（虛線＝有斷點）'],['#e8111a','斷點']]],
+ '淹水潛勢 ≥ 0.5 m':[()=>G(D.flood,{style:{color:'#1f5fa0',weight:1,fillColor:'#2f7fc0',fillOpacity:.85},onEachFeature:(f,l)=>tipBind(l,'24 小時 650 mm 淹水 ≥ 0.5 m')}),[['#2f7fc0','淹水 ≥ 0.5 m']]],
+ '坡地災害潛勢':[()=>G(D.slope,{style:{color:'#8b5a2b',weight:.6,fillColor:'#c08a4a',fillOpacity:.4},interactive:false}),[['#c08a4a','坡地災害潛勢']]],
+ '中央管河川區域':[()=>G(D.ra,{style:{color:'#3a86c8',weight:1,fillColor:'#9fd0f0',fillOpacity:.35},interactive:false}),[['#9fd0f0','中央管河川區域（2026 年）']]],
+ '聚落':[()=>G(D.settle,{style:f=>{const c={'親水生態節點':'#1b9e77','待改善':'#e8590c','不臨河':'#9aa3aa'}[f.properties['河岸關係']];return {color:c,weight:.5,fillColor:c,fillOpacity:.75}},onEachFeature:(f,l)=>tipBind(l,`聚落｜${(+f.properties.AREA_HA).toFixed(1)} ha｜${f.properties['河岸關係']}`)}),[['#1b9e77','親水生態節點'],['#e8590c','待改善聚落'],['#9aa3aa','不臨河聚落']]],
+ '文化資產':[()=>G(D.herit,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:+f.properties.NEAR_DIST<=600?8:6,color:'#fff',weight:2,fillColor:+f.properties.NEAR_DIST<=600?'#8e24aa':'#c39bd3',fillOpacity:1}),onEachFeature:(f,l)=>tipBind(l,`<b>${f.properties['名稱']}</b><br>${f.properties['種類']}｜距河岸 ${Math.round(f.properties.NEAR_DIST)} m`)}),[['#8e24aa','文化資產（河岸 600 m 內）'],['#c39bd3','文化資產（較遠）']]],
+ '水系交界與斷點':[()=>L.featureGroup([G(D.conf,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:8,color:'#1f4fa0',weight:3,fillColor:'#fff',fillOpacity:1}),onEachFeature:(f,l)=>tipBind(l,`${f.properties.RIVER} 山區平地交界｜自然度 ${(+f.properties.NAT_3U).toFixed(0)}%`)}),G(D.brk,{pointToLayer:dot('#111',7),onEachFeature:(f,l)=>tipBind(l,`自然→人工斷點｜${f.properties.RIVER}`)})]),[['#1f4fa0','山區平地交界'],['#111','自然→人工斷點']]],
+ '保全區':[()=>G(D.keep,{style:{stroke:false,fillColor:'#5aa469',fillOpacity:.45},interactive:false}),[['#5aa469','保全區 1,823 ha']]],
+ '示範流域：頭汴坑溪':[()=>G(D.demo,{style:{color:'#7b52ab',weight:2,dashArray:'6 4',fillColor:'#b9a3e3',fillOpacity:.2},interactive:false}),[['#b9a3e3','示範流域']]],
+ '跨河串連節點':[()=>G(D.xnode,{pointToLayer:dot('#f08a00',5),onEachFeature:(f,l)=>tipBind(l,'跨河串連節點｜'+f.properties.RIVER)}),[['#f08a00','跨河串連節點']]]};
+const ON={};
+const GROUPS=[['研究範圍（大里、太平）',['都市計畫區','綠帶','可建築分區內綠帶','綠網保育軸帶','藍帶','灌排渠道','河岸連續性','阻力面','棲地節點','生態廊道與斷點','淹水潛勢 ≥ 0.5 m','坡地災害潛勢']],
+ ['大里溪集水區（延伸）',['中央管河川區域','水系交界與斷點','聚落','文化資產','保全區','示範流域：頭汴坑溪','跨河串連節點']]];
+const P=document.getElementById('panel');
+P.innerHTML=`<h4>村里著色</h4><select id="vs"><option value="none">不著色</option><option value="GREEN_R">綠覆率</option><option value="PARK_PC">每人公園綠地</option><option value="BG_TYPE">村里藍綠類型</option></select>
+<h4>河岸單元著色（集水區）</h4><select id="us"><option value="none">不顯示</option><option value="CLS_W">河岸自然度</option><option value="SEG">水系三段</option><option value="變化">2006 年至今變化</option><option value="RA">人工河岸與河川區域</option><option value="串連軸線">串連軸線（維護／強化／修補）</option></select>`+
+ GROUPS.map(([g,ks])=>`<h4>${g}</h4>`+ks.map(k=>`<label><input type="checkbox" data-k="${k}"> ${k}</label>`).join('')).join('')+
+ `<h4>跳到</h4><div class="jump"><button data-j="area">大里、太平</button><button data-j="catch">大里溪集水區</button><button data-j="gap">勤益里斷點</button><button data-j="tb">頭汴坑溪</button><button data-j="xt">夏田里淹水</button></div>`;
+P.querySelectorAll('input').forEach(x=>x.onchange=()=>{const k=x.dataset.k;if(x.checked){ON[k]=LY[k][0]().addTo(map)}else{map.removeLayer(ON[k]);delete ON[k]}leg()});
+vs.onchange=()=>setV(vs.value);us.onchange=()=>setU(us.value);
+const J={area:()=>areaB,catch:()=>catchB,gap:()=>G(FC(D.gap.features.filter(f=>f.properties.VILLNAME==='勤益里'))).getBounds().pad(1.5),tb:()=>G(FC(D.unit.features.filter(f=>f.properties.RIVER==='頭汴坑溪'))).getBounds(),xt:()=>G(D.flood).getBounds().pad(.3)};
+P.querySelectorAll('.jump button').forEach(b=>b.onclick=()=>map.flyToBounds(J[b.dataset.j](),{maxZoom:16,duration:1}));
+tg.onclick=()=>P.classList.toggle('hide');if(innerWidth<700)P.classList.add('hide');
+function leg(){let h='';
+ if(vmode!=='none'){h+='<div class="t">村里</div>'+(vmode==='BG_TYPE'?Object.entries({'A 保全':'A','B 交界':'B','C 綠地維持':'C','D 補綠優先':'D'}).map(([t,k])=>`<i style="background:${TY[k]}"></i>${t}`).join('<br>'):VB[vmode].map(([a,c,t])=>`<i style="background:${c}"></i>${t}`).join('<br>'))}
+ if(umode!=='none'){const m={CLS_W:[['#2e8b3e','自然'],['#f2c230','半自然'],['#d0342c','人工']],SEG:[['#3a6fd8','山區源頭'],['#8e44ad','匯流段'],['#f08a00','盆地河段']],'變化':[['#d0342c','劣化'],['#b8bec4','不變'],['#2e8b3e','改善']],RA:[['#1f6fb4','人工：區域內'],['#8e6fd1','人工：部分'],['#d0342c','人工：區域外']],'串連軸線':[['#2e8b3e','綠廊維護'],['#9cc94f','綠廊強化'],['#d0342c','綠廊修補']]}[umode];h+='<div class="t">河岸單元</div>'+m.map(([c,t])=>`<i style="background:${c}"></i>${t}`).join('<br>')}
+ Object.keys(ON).forEach(k=>{h+=`<div class="t">${k}</div>`+LY[k][1].map(([c,t])=>`<i style="background:${c}"></i>${t}`).join('<br>')});
+ document.getElementById('lg').innerHTML=h}
+['綠帶','河岸連續性'].forEach(k=>{P.querySelector(`[data-k="${k}"]`).checked=true;ON[k]=LY[k][0]().addTo(map)});leg();
+}).catch(e=>{document.getElementById('ld').textContent='地圖資料載入失敗，請重新整理'});
+</script></body></html>
