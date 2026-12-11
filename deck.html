@@ -841,16 +841,6 @@ body.laser #laser{display:block}
 .tg1{background:#2e7d4a}.tg2{background:#2a7f8f}.tg3{background:#b9852a}
 .cv2 .cv-foot{left:0;right:auto;width:49rem;height:auto;background:rgba(0,0,0,.22);padding:1.8rem 3rem 2rem 5.5rem;font-size:1.1rem;line-height:1.9;border-top:.15rem solid rgba(255,255,255,.12)}
 .cv-show{position:absolute;right:3rem;top:3rem;bottom:3rem;width:46rem;border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 1.5rem 4rem rgba(0,0,0,.45)}
-.cvs{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease;background:#fff}
-.cvs.on{opacity:1}
-.cvs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1.6rem 1.6rem 4.2rem;transform:scale(1);transition:transform 7s ease-out}
-.cvs.on img{transform:scale(1.07)}
-.cvs.sat{background:#0f2433}#cvsat{position:absolute;inset:0;background:#0f2433}
-#cvsat .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.6)}
-.cvcap{position:absolute;left:1.2rem;bottom:1.2rem;max-width:75%;background:rgba(13,42,62,.88);color:#fff;font-size:1rem;padding:.45rem .9rem;border-radius:.4rem;z-index:500}
-.cvdots{position:absolute;right:1.2rem;bottom:1.45rem;display:flex;gap:.5rem;z-index:600}
-.cvdots i{width:.75rem;height:.75rem;border-radius:50%;background:rgba(20,61,89,.25);cursor:pointer;border:.12rem solid #fff;transition:all .3s}
-.cvdots i.on{background:#2a7f8f;width:2rem;border-radius:.5rem}
 .edge{position:fixed;top:50%;transform:translateY(-50%);font:200 72px/1 sans-serif;color:rgba(120,140,155,.75);text-shadow:0 0 6px rgba(255,255,255,.6);pointer-events:none;opacity:0;transition:opacity .2s;z-index:1500}
 #eL{left:10px}#eR{right:10px}body.gl #eL,body.gr #eR{opacity:1}
 .mob .cv2{display:flex;flex-direction:column;padding:0 0 calc(150px + env(safe-area-inset-bottom))!important}
@@ -859,15 +849,35 @@ body.laser #laser{display:block}
 .mob .cv2 h1{font-size:26px}.mob .cv2 h1 span{font-size:22px}.mob .cv2 .kick{font-size:13px;margin-bottom:10px}.mob .cv2 .sub{font-size:16px;margin-top:12px}
 .mob .cv-tags{margin-top:14px}.mob .cv-tags span{font-size:14px;padding:5px 14px}
 .mob .cv2 .cv-foot{position:static;width:auto;padding:14px 20px;font-size:13px;line-height:1.8}
-.mob .cvcap{font-size:12px;left:10px;bottom:10px;padding:4px 8px}.mob .cvdots{right:10px;bottom:14px}.mob .cvdots i{width:8px;height:8px}.mob .cvdots i.on{width:20px}
-.mob .cvs img{padding:10px 10px 40px}
+.cvs{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease;background:#0f2433}.cvs.on{opacity:1;z-index:2}
+.cvm{position:absolute;inset:0;background:#0f2433}
+.cvm .cvtile{filter:brightness(.78) saturate(.9)}
+.cvs .leaflet-pane>svg,.cvs .leaflet-overlay-pane img{transition:none}
+.cvlab{color:#fff;font:700 16px "Microsoft JhengHei","PingFang TC",sans-serif;text-shadow:0 0 4px #000,0 0 10px #000;white-space:nowrap;transform:translate(-50%,-50%)}
+.cvcap{position:absolute;left:14px;bottom:14px;right:110px;z-index:500;color:#fff;pointer-events:none}
+.cvcap b{display:inline-block;background:rgba(10,32,48,.86);padding:6px 11px;border-radius:6px;font-size:15px;line-height:1.35}
+.cvlg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;background:rgba(10,32,48,.72);padding:5px 10px;border-radius:6px;width:max-content;max-width:100%;font-size:12.5px}
+.sw{display:inline-flex;align-items:center;gap:5px}.sw i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.cvdots{position:absolute;right:14px;bottom:18px;display:flex;gap:6px;z-index:600}
+.cvdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff;cursor:pointer;transition:all .3s}.cvdots i.on{background:#2a9fb3;width:26px;border-radius:6px}
+.cvattr{position:absolute;right:10px;top:8px;z-index:600;font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 0 3px #000}
+
+.cvqr{display:flex;align-items:center;gap:1.1rem;margin-top:2.2rem}
+.cvqr img{width:8.4rem;height:8.4rem;border-radius:.5rem;background:#fff;padding:.3rem}
+.cvqr span{font-size:1rem;line-height:1.5;color:#cfe3ea}
+.cv2 .cv-foot{min-height:12.5rem;padding-right:3rem!important}.mob .cv2 .cv-foot{padding-right:20px!important}
+#qrfix{position:fixed;right:236px;top:5px;z-index:1900;display:flex;align-items:center;gap:8px}
+#qrfix img{display:block;width:66px;height:66px;background:#fff;border-radius:6px;padding:3px;box-shadow:0 1px 6px rgba(0,0,0,.2)}#qrfix span{order:-1;font-size:11px;color:#5d6870;line-height:1.35;text-align:right}
+body.oncover #qrfix,.mob #qrfix{display:none}
+.mob .cvqr{display:none}
+.mob .cvcap b{font-size:12.5px}.mob .cvlg{font-size:11px}.mob .cvcap{right:90px}
 </style></head><body>
 <div id="prog"></div>
 <div id="stage"><div id="metro" class="off"><div class="ln"></div><div class="done"></div></div>
 <section data-owner="＿＿＿＿" class="cover cv2">
-<div class="cv-show" id="cvshow"><div class="cvs sat on"><div id="cvsat"></div><span class="cvcap">衛星影像｜大里區、太平區與主要河川</span></div><div class="cvs"><img src="img/m4.jpg" alt="圖 2-1　綠帶分布與國土生態綠網保育軸帶" loading="eager"><span class="cvcap">圖 2-1　綠帶分布與國土生態綠網保育軸帶</span></div><div class="cvs"><img src="img/m15.jpg" alt="圖 3-2　生態阻力面（10 m 網格）" loading="eager"><span class="cvcap">圖 3-2　生態阻力面（10 m 網格）</span></div><div class="cvs"><img src="img/m16.jpg" alt="圖 3-3　生態廊道與斷點" loading="eager"><span class="cvcap">圖 3-3　生態廊道與斷點</span></div><div class="cvs"><img src="img/m30.jpg" alt="圖 5-3　藍綠空間概念框架" loading="eager"><span class="cvcap">圖 5-3　藍綠空間概念框架</span></div><div class="cvdots"></div></div>
+<div class="cv-show" id="cvshow"></div>
 <div class="cv-txt"><p class="kick">第四組 景觀藍綠｜115-1 空間資訊整合應用專論</p><div class="bar"></div><h1>大里、太平的藍綠系統<br><span>山林與市區之間<br>在哪裡斷掉？</span></h1>
-<p class="sub">哪裡該保全、哪裡該串連、哪裡該補綠</p><div class="cv-tags"><span class="tg1">保全</span><span class="tg2">串連</span><span class="tg3">補綠</span></div></div>
+<p class="sub">哪裡該保全、哪裡該串連、哪裡該補綠</p><div class="cv-tags"><span class="tg1">保全</span><span class="tg2">串連</span><span class="tg3">補綠</span></div><div class="cvqr"><img src="img/qr.png" alt="網站 QR code"><span>掃描開啟<br>簡報與報告書</span></div></div>
 <div class="cv-foot"><p>範圍：臺中市大里區、太平區 66 里，14,959 ha｜期末報告 115.12.19</p><p>報告人：黃漢琳</p><p>組員：施辰霖、張祐甄、游傳覺、賴嘉怡、廖佳怡</p></div></section>
 <section data-owner="＿＿＿＿" class="fig"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>研究範圍與核心問題</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="mapR" class="map"></div><div class="lg" id="mapRl"></div><span class="live">互動地圖</span></div>
@@ -1029,7 +1039,7 @@ function countUp(sec){sec.querySelectorAll('.num b').forEach(b=>{if(!b.dataset.t
 
 function show(i){const prev=cur;cur=Math.max(0,Math.min(secs.length-1,i));const fw=cur>=prev;
  secs.forEach((s,k)=>{s.classList.toggle('back',fw?k<cur:k>cur);if(k!==cur){s.classList.remove('on','in')}});
- const S=secs[cur];S.classList.add('on');metroUpd();S.classList.remove('in');void S.offsetWidth;requestAnimationFrame(()=>{S.classList.add('in');setTimeout(()=>countUp(S),350)});
+ const S=secs[cur];S.classList.add('on');document.body.classList.toggle('oncover',S.classList.contains('cover'));metroUpd();S.classList.remove('in');void S.offsetWidth;requestAnimationFrame(()=>{S.classList.add('in');setTimeout(()=>countUp(S),350)});
  document.getElementById('prog').style.width=((cur+1)/secs.length*100)+'%';
  const mb=secs[cur].querySelector('.map');if(mb){const m=M[mb.id];if(!m.map)m.init();else{m.map.invalidateSize()}setTimeout(()=>m.map.invalidateSize(),700)}
  try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
@@ -1222,7 +1232,7 @@ M.mapC={init(){const map=this.map=base('mapC');
   lg.innerHTML=h;sm.textContent='滑鼠移到村里看詳細數值'}
  sel.onchange=upd;upd()}};
 
-try{const sm=L.map("cvsat",{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomSnap:.25});L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri World Imagery"}).addTo(sm);const tw=L.geoJSON(D.town,{style:{color:"#fff",weight:2.2,fill:false,opacity:.95}}).addTo(sm);L.geoJSON(D.river,{style:{color:"#5fd3f3",weight:2,opacity:.9}}).addTo(sm);D.town.features.forEach(f=>{const c=L.geoJSON(f).getBounds().getCenter();L.marker(c,{icon:L.divIcon({className:"",html:'<div style="color:#fff;font:700 15px sans-serif;text-shadow:0 0 4px #000,0 0 8px #000;white-space:nowrap;transform:translate(-50%,-50%)">'+f.properties.TOWNNAME+"</div>"}),interactive:false}).addTo(sm)});window.__cvfit=()=>{sm.invalidateSize();sm.fitBounds(tw.getBounds(),{padding:[24,24]})};setTimeout(window.__cvfit,50);setTimeout(window.__cvfit,600);addEventListener("resize",()=>setTimeout(window.__cvfit,100))}catch(e){}
+try{mkCover(document.getElementById("cvshow"),D)}catch(e){console.error(e)}
 const COARSE=matchMedia('(pointer:coarse)').matches;
 if(!document.documentElement.requestFullscreen){const f=document.getElementById('bf');if(f)f.style.display='none'}
 let tx=0,ty=0,tOK=false;
@@ -1232,8 +1242,39 @@ if(COARSE)help.textContent='左右滑動或點兩側換頁｜點地圖看數值�
 setTimeout(()=>help.style.opacity=0,6000);addEventListener('resize',fit);fit();let h0=1;try{h0=parseInt(location.hash.slice(1))||1}catch(e){}show(h0-1);
 
 }).catch(e=>{msg.textContent='地圖資料載入失敗，請重新整理'})})();
-</script><div id="modes"><a href="index.html">首頁</a><a href="map.html">互動地圖</a><a href="report.html">報告書</a></div><script>(function(){const box=document.getElementById('cvshow');if(!box)return;const fr=[...box.querySelectorAll('.cvs')],dots=box.querySelector('.cvdots');let k=0,t;
-fr.forEach((f,i)=>{const b=document.createElement('i');b.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(b)});
-function go(i){fr[k].classList.remove('on');k=(i+fr.length)%fr.length;fr[k].classList.add('on');[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===k));
- if(k===0&&window.__cvfit)window.__cvfit();clearTimeout(t);t=setTimeout(()=>go(k+1),k===0?6500:5000)}
-go(0)})();</script></body></html>
+</script><div id="modes"><a href="index.html">首頁</a><a href="map.html">互動地圖</a><a href="report.html">報告書</a></div><div id="qrfix"><img src="img/qr.png" alt="QR"><span>遲到？<br>掃描開網站</span></div><script>function mkCover(box,G){
+ const TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+ const lab=(m,fc)=>fc.features.forEach(f=>{const c=L.geoJSON(f).getBounds().getCenter();L.marker(c,{interactive:false,icon:L.divIcon({className:'',html:'<div class="cvlab">'+f.properties.TOWNNAME+'</div>'})}).addTo(m)});
+ const town=m=>L.geoJSON(G.town,{style:{color:'#fff',weight:2,fill:false,opacity:.95}}).addTo(m);
+ const riv=(m,w)=>L.geoJSON(G.river,{style:{color:'#6fdcff',weight:w||2,opacity:.95}}).addTo(m);
+ const img=(m,o,op)=>{if(o.png)L.imageOverlay(o.png,o.b,{opacity:op||1}).addTo(m)};
+ const gj=(m,fc,st)=>L.geoJSON(fc,{style:st}).addTo(m);
+ const sw=(c,t,line)=>'<span class="sw"><i style="background:'+c+(line?';height:3px;border-radius:2px':'')+'"></i>'+t+'</span>';
+ const FR=[
+  {cap:'衛星影像｜大里區、太平區與主要河川',lg:sw('#fff','區界',1)+sw('#6fdcff','主要河川',1),draw:m=>{const t=town(m);riv(m,2.5);lab(m,G.town);return t.getBounds()}},
+  {cap:'綠帶分布｜森林、農地、公園綠地 9,785 ha',lg:sw('#2f9e44','森林')+sw('#c4e26e','農地')+sw('#ff4fa3','公園綠地'),draw:m=>{
+    if(G.green.png)img(m,G.green);else gj(m,G.green,f=>({stroke:false,fillOpacity:.75,fillColor:{'森林':'#2f9e44','農地':'#c4e26e','公園綠地':'#ff4fa3'}[f.properties.G_TYPE]}));
+    const t=town(m);return t.getBounds()}},
+  {cap:'河岸連續性｜大里溪 23 段有 22 段斷裂',lg:sw('#38d26b','連續',1)+sw('#ffc531','部分連續',1)+sw('#ff3b30','斷裂',1),draw:m=>{const t=town(m);
+    gj(m,G.seg,f=>({color:{'連續':'#38d26b','部分':'#ffc531','斷裂':'#ff3b30'}[f.properties.CONT],weight:5,opacity:1,lineCap:'butt'}));return t.getBounds()}},
+  {cap:'生態阻力面｜河道是穿過市區唯一的低阻力帶',lg:sw('#1e7b34','低阻力')+sw('#f0d78c','中')+sw('#8b1a1a','高阻力'),draw:m=>{img(m,G.resist,.82);const t=town(m);riv(m,1.5);return t.getBounds()}},
+  {cap:'生態廊道與斷點｜28 條廊道，斷點都在道路上',lg:sw('#2eb45a','核心區、跳島')+sw('#7df0ff','廊道',1)+sw('#ff3b30','斷點'),draw:m=>{
+    if(G.node.png)img(m,G.node);else gj(m,G.node,{stroke:false,fillColor:'#2eb45a',fillOpacity:.7});
+    const t=town(m);gj(m,G.cor,{color:'#7df0ff',weight:3,opacity:1});
+    L.geoJSON(G.gap,{style:{color:'#ff3b30',weight:2,opacity:1,fillColor:'#ff3b30',fillOpacity:1},pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6,color:'#fff',weight:2,fillColor:'#ff3b30',fillOpacity:1})}).addTo(m);return t.getBounds()}},
+  {cap:'大里溪集水區｜河岸一出山口，自然度隨即下降',lg:sw('#38d26b','自然',1)+sw('#ffc531','半自然',1)+sw('#ff3b30','人工',1),draw:m=>{
+    const c=gj(m,G.catch,{color:'#fff',weight:2,fill:false,dashArray:'6 5'});
+    gj(m,G.unit,f=>({color:{'自然':'#38d26b','半自然':'#ffc531','人工':'#ff3b30'}[f.properties.CLS_W]||'#aaa',weight:3.5,opacity:1}));return c.getBounds()}}];
+ box.innerHTML='';const els=[],maps=[];
+ FR.forEach((f,i)=>{const d=document.createElement('div');d.className='cvs';d.innerHTML='<div class="cvm"></div><div class="cvcap"><b>'+f.cap+'</b><div class="cvlg">'+f.lg+'</div></div>';box.appendChild(d);els.push(d)});
+ const dots=document.createElement('div');dots.className='cvdots';box.appendChild(dots);
+ const at=document.createElement('div');at.className='cvattr';at.textContent='底圖：Esri World Imagery';box.appendChild(at);
+ function ini(i){if(maps[i])return maps[i];const m=L.map(els[i].firstChild,{preferCanvas:true,zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomSnap:.1});
+  L.tileLayer(TILE,{maxZoom:18,className:'cvtile'}).addTo(m);const b=FR[i].draw(m);m.__b=b;maps[i]=m;return m}
+ function fit(i){const m=ini(i);m.invalidateSize();m.fitBounds(m.__b,{paddingTopLeft:[16,16],paddingBottomRight:[16,64]})}
+ let k=0,t;
+ FR.forEach((f,i)=>{const b=document.createElement('i');b.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(b)});
+ function go(i){els[k].classList.remove('on');k=(i+FR.length)%FR.length;fit(k);els[k].classList.add('on');[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===k));
+  clearTimeout(t);t=setTimeout(()=>go(k+1),k===0?6500:5500);setTimeout(()=>fit((k+1)%FR.length),1500)}
+ go(0);addEventListener('resize',()=>setTimeout(()=>fit(k),150));return{fit:()=>fit(k)}}
+</script></body></html>

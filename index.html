@@ -12,6 +12,28 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+.hero{background:radial-gradient(110% 100% at 0% 0%,#1d5470 0%,#143d59 50%,#0d2a3e 100%)!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}
+.hero h1{text-wrap:wrap!important;font-size:clamp(30px,4.2vw,52px)!important;line-height:1.2!important}
+.hero h1 span{display:block;font-size:.72em;color:#d7ebf0;margin-top:10px}
+.tags{display:flex;gap:10px;margin:18px 0 4px}.tags span{font-weight:700;font-size:15px;padding:5px 16px;border-radius:20px;color:#fff}
+.t1{background:#2e7d4a}.t2{background:#2a7f8f}.t3{background:#b9852a}
+.show{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0f2433;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ld{position:absolute;inset:0;display:grid;place-items:center;color:#9fc3d0;font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr!important}.show{order:-1;aspect-ratio:1/1}.cvcap{right:84px}.cvcap b{font-size:13px}.cvlg{font-size:11px}}
+.cvs{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease;background:#0f2433}.cvs.on{opacity:1;z-index:2}
+.cvm{position:absolute;inset:0;background:#0f2433}
+.cvm .cvtile{filter:brightness(.78) saturate(.9)}
+.cvs .leaflet-pane>svg,.cvs .leaflet-overlay-pane img{transition:none}
+.cvlab{color:#fff;font:700 16px "Microsoft JhengHei","PingFang TC",sans-serif;text-shadow:0 0 4px #000,0 0 10px #000;white-space:nowrap;transform:translate(-50%,-50%)}
+.cvcap{position:absolute;left:14px;bottom:14px;right:110px;z-index:500;color:#fff;pointer-events:none}
+.cvcap b{display:inline-block;background:rgba(10,32,48,.86);padding:6px 11px;border-radius:6px;font-size:15px;line-height:1.35}
+.cvlg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;background:rgba(10,32,48,.72);padding:5px 10px;border-radius:6px;width:max-content;max-width:100%;font-size:12.5px}
+.sw{display:inline-flex;align-items:center;gap:5px}.sw i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.cvdots{position:absolute;right:14px;bottom:18px;display:flex;gap:6px;z-index:600}
+.cvdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff;cursor:pointer;transition:all .3s}.cvdots i.on{background:#2a9fb3;width:26px;border-radius:6px}
+.cvattr{position:absolute;right:10px;top:8px;z-index:600;font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 0 3px #000}
 </style></head><body>
 <style>
 .hero{background:var(--navy);color:#fff;padding:clamp(32px,6vw,72px) max(5vw,18px) clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -23,24 +45,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Microsoft Jhe
 @media(max-width:760px){.hero{grid-template-columns:1fr}.pic{order:-1;max-height:42vh}}
 </style>
 <section class="hero">
- <div><small>115-1 空間資訊整合應用專論｜第四組 景觀藍綠</small>
-  <h1>大里、太平的藍綠系統：山林與市區之間在哪裡斷掉？</h1>
+ <div class="htxt"><small>115-1 空間資訊整合應用專論｜第四組 景觀藍綠</small>
+  <h1>大里、太平的藍綠系統<span>山林與市區之間，在哪裡斷掉？</span></h1>
   <p>盤點大里區、太平區 66 里的藍帶與綠帶，找出藍綠網絡的斷點，提出保全、補綠、串連三類策略。</p>
+  <div class="tags"><span class="t1">保全</span><span class="t2">串連</span><span class="t3">補綠</span></div>
   <p class="who">報告人：黃漢琳｜組員：施辰霖、張祐甄、游傳覺、賴嘉怡、廖佳怡</p></div>
- <svg class="pic" viewBox="0 0 640 400" role="img" aria-label="山—河—城剖面示意">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5577"/><stop offset="1" stop-color="#143d59"/></linearGradient>
-  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9a45"/><stop offset="1" stop-color="#1f6b30"/></linearGradient></defs>
-  <rect width="640" height="400" fill="url(#sky)" rx="14"/>
-  <path d="M300 300 Q380 120 460 170 Q520 90 640 140 L640 330 L300 330Z" fill="url(#hill)"/>
-  <path d="M360 300 Q420 200 500 230 Q560 180 640 210 L640 330 L360 330Z" fill="#2e7d4a" opacity=".85"/>
-  <g fill="#cfd8de"><rect x="40" y="210" width="34" height="90"/><rect x="82" y="180" width="40" height="120"/><rect x="130" y="230" width="30" height="70"/><rect x="168" y="200" width="44" height="100"/><rect x="220" y="240" width="32" height="60"/></g>
-  <g fill="#9fb3c0"><rect x="48" y="222" width="8" height="8"/><rect x="92" y="194" width="8" height="8"/><rect x="104" y="214" width="8" height="8"/><rect x="178" y="214" width="8" height="8"/><rect x="190" y="236" width="8" height="8"/></g>
-  <path d="M0 318 C120 300 220 330 320 312 S520 300 640 318 L640 345 C520 330 420 340 320 336 S120 330 0 345Z" fill="#5fb0e0"/>
-  <path d="M250 310 L300 304" stroke="#e8590c" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10"/>
-  <circle cx="276" cy="300" r="9" fill="#e8111a" stroke="#fff" stroke-width="3"/>
-  <g font-size="17" font-weight="700" fill="#fff"><text x="56" y="160">城：大里市區</text><text x="470" y="118">山：太平山林</text><text x="250" y="378">河：大里溪與支流</text></g>
-  <text x="200" y="285" font-size="13" fill="#ffd7c2">斷點</text>
- </svg>
+ <div class="show" id="show"><div class="ld">載入地圖中…</div></div>
 </section>
 <style>
 .go{padding:clamp(24px,4vw,52px) max(5vw,18px);max-width:1240px;margin:0 auto}
@@ -66,4 +76,42 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Microsoft Jhe
  </div>
  <p class="note">資料來源：國土利用現況調查（109–110 年）、114 年都市計畫圖、OSM（2026 年 11 月）、國土生態綠網、中央管河川區域線（水利署，2026 年）、村里人口（115 年 9 月）。本網站為課程成果，分析僅供討論。</p>
 </section>
-</body></html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>function mkCover(box,G){
+ const TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+ const lab=(m,fc)=>fc.features.forEach(f=>{const c=L.geoJSON(f).getBounds().getCenter();L.marker(c,{interactive:false,icon:L.divIcon({className:'',html:'<div class="cvlab">'+f.properties.TOWNNAME+'</div>'})}).addTo(m)});
+ const town=m=>L.geoJSON(G.town,{style:{color:'#fff',weight:2,fill:false,opacity:.95}}).addTo(m);
+ const riv=(m,w)=>L.geoJSON(G.river,{style:{color:'#6fdcff',weight:w||2,opacity:.95}}).addTo(m);
+ const img=(m,o,op)=>{if(o.png)L.imageOverlay(o.png,o.b,{opacity:op||1}).addTo(m)};
+ const gj=(m,fc,st)=>L.geoJSON(fc,{style:st}).addTo(m);
+ const sw=(c,t,line)=>'<span class="sw"><i style="background:'+c+(line?';height:3px;border-radius:2px':'')+'"></i>'+t+'</span>';
+ const FR=[
+  {cap:'衛星影像｜大里區、太平區與主要河川',lg:sw('#fff','區界',1)+sw('#6fdcff','主要河川',1),draw:m=>{const t=town(m);riv(m,2.5);lab(m,G.town);return t.getBounds()}},
+  {cap:'綠帶分布｜森林、農地、公園綠地 9,785 ha',lg:sw('#2f9e44','森林')+sw('#c4e26e','農地')+sw('#ff4fa3','公園綠地'),draw:m=>{
+    if(G.green.png)img(m,G.green);else gj(m,G.green,f=>({stroke:false,fillOpacity:.75,fillColor:{'森林':'#2f9e44','農地':'#c4e26e','公園綠地':'#ff4fa3'}[f.properties.G_TYPE]}));
+    const t=town(m);return t.getBounds()}},
+  {cap:'河岸連續性｜大里溪 23 段有 22 段斷裂',lg:sw('#38d26b','連續',1)+sw('#ffc531','部分連續',1)+sw('#ff3b30','斷裂',1),draw:m=>{const t=town(m);
+    gj(m,G.seg,f=>({color:{'連續':'#38d26b','部分':'#ffc531','斷裂':'#ff3b30'}[f.properties.CONT],weight:5,opacity:1,lineCap:'butt'}));return t.getBounds()}},
+  {cap:'生態阻力面｜河道是穿過市區唯一的低阻力帶',lg:sw('#1e7b34','低阻力')+sw('#f0d78c','中')+sw('#8b1a1a','高阻力'),draw:m=>{img(m,G.resist,.82);const t=town(m);riv(m,1.5);return t.getBounds()}},
+  {cap:'生態廊道與斷點｜28 條廊道，斷點都在道路上',lg:sw('#2eb45a','核心區、跳島')+sw('#7df0ff','廊道',1)+sw('#ff3b30','斷點'),draw:m=>{
+    if(G.node.png)img(m,G.node);else gj(m,G.node,{stroke:false,fillColor:'#2eb45a',fillOpacity:.7});
+    const t=town(m);gj(m,G.cor,{color:'#7df0ff',weight:3,opacity:1});
+    L.geoJSON(G.gap,{style:{color:'#ff3b30',weight:2,opacity:1,fillColor:'#ff3b30',fillOpacity:1},pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6,color:'#fff',weight:2,fillColor:'#ff3b30',fillOpacity:1})}).addTo(m);return t.getBounds()}},
+  {cap:'大里溪集水區｜河岸一出山口，自然度隨即下降',lg:sw('#38d26b','自然',1)+sw('#ffc531','半自然',1)+sw('#ff3b30','人工',1),draw:m=>{
+    const c=gj(m,G.catch,{color:'#fff',weight:2,fill:false,dashArray:'6 5'});
+    gj(m,G.unit,f=>({color:{'自然':'#38d26b','半自然':'#ffc531','人工':'#ff3b30'}[f.properties.CLS_W]||'#aaa',weight:3.5,opacity:1}));return c.getBounds()}}];
+ box.innerHTML='';const els=[],maps=[];
+ FR.forEach((f,i)=>{const d=document.createElement('div');d.className='cvs';d.innerHTML='<div class="cvm"></div><div class="cvcap"><b>'+f.cap+'</b><div class="cvlg">'+f.lg+'</div></div>';box.appendChild(d);els.push(d)});
+ const dots=document.createElement('div');dots.className='cvdots';box.appendChild(dots);
+ const at=document.createElement('div');at.className='cvattr';at.textContent='底圖：Esri World Imagery';box.appendChild(at);
+ function ini(i){if(maps[i])return maps[i];const m=L.map(els[i].firstChild,{preferCanvas:true,zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomSnap:.1});
+  L.tileLayer(TILE,{maxZoom:18,className:'cvtile'}).addTo(m);const b=FR[i].draw(m);m.__b=b;maps[i]=m;return m}
+ function fit(i){const m=ini(i);m.invalidateSize();m.fitBounds(m.__b,{paddingTopLeft:[16,16],paddingBottomRight:[16,64]})}
+ let k=0,t;
+ FR.forEach((f,i)=>{const b=document.createElement('i');b.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(b)});
+ function go(i){els[k].classList.remove('on');k=(i+FR.length)%FR.length;fit(k);els[k].classList.add('on');[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===k));
+  clearTimeout(t);t=setTimeout(()=>go(k+1),k===0?6500:5500);setTimeout(()=>fit((k+1)%FR.length),1500)}
+ go(0);addEventListener('resize',()=>setTimeout(()=>fit(k),150));return{fit:()=>fit(k)}}
+
+fetch('cover.json').then(r=>r.json()).then(G=>mkCover(document.getElementById('show'),G)).catch(e=>{document.querySelector('#show .ld').textContent='地圖載入失敗'});
+</script></body></html>
