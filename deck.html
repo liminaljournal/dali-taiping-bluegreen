@@ -1242,7 +1242,7 @@ if(COARSE)help.textContent='左右滑動或點兩側換頁｜點地圖看數值�
 setTimeout(()=>help.style.opacity=0,6000);addEventListener('resize',fit);fit();let h0=1;try{h0=parseInt(location.hash.slice(1))||1}catch(e){}show(h0-1);
 
 }).catch(e=>{msg.textContent='地圖資料載入失敗，請重新整理'})})();
-</script><div id="modes"><a href="index.html">首頁</a><a href="map.html">互動地圖</a><a href="report.html">報告書</a></div><div id="qrfix"><img src="img/qr.png" alt="QR"><span>遲到？<br>掃描開網站</span></div><script>function mkCover(box,G){
+</script><div id="modes"><a href="index.html">首頁</a><a href="map.html">互動地圖</a><a href="report.html">報告書</a></div><div id="qrfix"><img src="img/qr.png" alt="QR"><span>掃描開啟<br>簡報與報告書</span></div><script>function mkCover(box,G){
  const TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
  const lab=(m,fc)=>fc.features.forEach(f=>{const c=L.geoJSON(f).getBounds().getCenter();L.marker(c,{interactive:false,icon:L.divIcon({className:'',html:'<div class="cvlab">'+f.properties.TOWNNAME+'</div>'})}).addTo(m)});
  const town=m=>L.geoJSON(G.town,{style:{color:'#fff',weight:2,fill:false,opacity:.95}}).addTo(m);
