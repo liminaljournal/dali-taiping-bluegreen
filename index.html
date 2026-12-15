@@ -87,7 +87,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Microsoft Jhe
  const sw=(c,t,line)=>'<span class="sw"><i style="background:'+c+(line?';height:3px;border-radius:2px':'')+'"></i>'+t+'</span>';
  const FR=[
   {cap:'衛星影像｜大里區、太平區與主要河川',lg:sw('#fff','區界',1)+sw('#6fdcff','主要河川',1),draw:m=>{const t=town(m);riv(m,2.5);lab(m,G.town);return t.getBounds()}},
-  {cap:'綠帶分布｜森林、農地、公園綠地 9,785 ha',lg:sw('#2f9e44','森林')+sw('#c4e26e','農地')+sw('#ff4fa3','公園綠地'),draw:m=>{
+  {cap:'綠帶分布｜森林、農地、公園綠地 9,779 ha',lg:sw('#2f9e44','森林')+sw('#c4e26e','農地')+sw('#ff4fa3','公園綠地'),draw:m=>{
     if(G.green.png)img(m,G.green);else gj(m,G.green,f=>({stroke:false,fillOpacity:.75,fillColor:{'森林':'#2f9e44','農地':'#c4e26e','公園綠地':'#ff4fa3'}[f.properties.G_TYPE]}));
     const t=town(m);return t.getBounds()}},
   {cap:'河岸連續性｜大里溪 23 段有 22 段斷裂',lg:sw('#38d26b','連續',1)+sw('#ffc531','部分連續',1)+sw('#ff3b30','斷裂',1),draw:m=>{const t=town(m);
