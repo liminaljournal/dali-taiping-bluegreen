@@ -939,6 +939,10 @@ body.oncover #qrfix,.mob #qrfix{display:none}
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>東半部：核心區與綠網軸帶</li><li>西半部：河道是唯一連續的低阻力帶，兩岸多斷裂</li><li>核心區有 1,247 ha 位於坡地災害潛勢</li></ul>
 <div class="card red"><h5>策略｜東守、西接、交界補</h5><p>三個區位的問題不同，要分區施策</p></div>
 <div class="card grn"><h5>對策</h5><p>保全山林、沿河道串連、補綠市區；大里西南農地兼滯洪（與災害組合作）</p></div></div></div></section>
+<section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第四章 課題與對策</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">綠覆率高，不等於有公園可用</h2>
+<div class="figbox"><img src="img/m37.jpg" alt="圖 4-5"></div><p class="cap"><b>圖 4-5　各里綠覆率與每人公園綠地對比</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p>
+<div class="two eq" style="flex:none;margin-top:.4rem"><div class="card red"><h5>課題二｜看得見的綠，不一定用得到</h5><p>大里里綠覆率 49%，每人公園綠地卻不足 1 m²；兩項指標的相關係數只有 0.42</p></div>
+<div class="card grn"><h5>對策</h5><p>補綠要同時看綠覆率與公園綠地，據此把 66 里分為 A–D 四類</p></div></div></section>
 <section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第五章 空間發展構想</span><span class="q">問題三 哪裡保全、串連、補綠？</span></div><h2 class="sm">六成人口住在「補綠優先」的里</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="mapC" class="map"></div><div class="ctl" id="mapCc"></div><div class="lg" id="mapCl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 5-2　大里、太平 66 里藍綠類型</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p></div>
 <div class="R"><div class="num"><b>34 里</b><span>D 類補綠優先，共 25.3 萬人</span></div>
@@ -1178,7 +1182,12 @@ M.m4={init(){const map=this.map=base('m4');const GC={'森林':'#2f7d32','農地'
   '綠網關注區域':L.geoJSON(D.focus,{style:{color:'#6b4fa0',weight:2,dashArray:'7 4',fill:false},onEachFeature:(f,l)=>tip(l,'關注區域 '+(f.properties.FC_NAME||''))})});
  legend('m4',[['#2f7d32','森林 5,785 ha'],['#b9d77a','農地 3,894 ha'],['#e0409a','公園綠地 99 ha'],['#d9a441','綠網保育軸帶 3,030 ha'],['#6b4fa0','綠網關注區域（西四）','ol']])}};
 M.m5={init(){this.map=choro('m5','GREEN_R')}};
-M.m6={init(){this.map=choro('m6','PARK_PC')}};
+M.m6={init(){const map=this.map=choro('m6','PARK_PC');const pk=[],k=Math.cos(24.14*Math.PI/180)*111320,q=110570;
+ D.green.features.forEach(f=>{if(f.properties.G_TYPE!=='公園綠地')return;const P=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+  P.forEach(p=>{const r=p[0];let A=0,cx=0,cy=0;for(let i=0;i<r.length-1;i++){const x0=(r[i][0]-120.7)*k,y0=(r[i][1]-24.1)*q,x1=(r[i+1][0]-120.7)*k,y1=(r[i+1][1]-24.1)*q,c=x0*y1-x1*y0;A+=c;cx+=(x0+x1)*c;cy+=(y0+y1)*c}
+  if(Math.abs(A)<1e-6)return;pk.push([cy/(3*A)/q+24.1,cx/(3*A)/k+120.7,Math.abs(A)/2/1e4])})});
+ L.layerGroup(pk.map(([la,lo,ha])=>L.circleMarker([la,lo],{radius:ha<.5?3.5:ha<2?5.5:8.5,color:'#fff',weight:1.2,fillColor:'#0b5d2a',fillOpacity:.95}).bindTooltip(`公園綠地｜約 ${ha.toFixed(2)} 公頃`))).addTo(map);
+ const el=document.getElementById('m6l');if(el)el.innerHTML+='<br><b>公園綠地位置</b><br><i style="border-radius:50%;width:.45rem;height:.45rem;background:#0b5d2a"></i>未滿 0.5 公頃<br><i style="border-radius:50%;width:.7rem;height:.7rem;background:#0b5d2a"></i>0.5–2 公頃<br><i style="border-radius:50%;width:1rem;height:1rem;background:#0b5d2a"></i>2 公頃以上'}};
 M.m9={init(){const map=this.map=base('m9');
  L.geoJSON(D.zone,{style:{color:'#d08a2e',weight:.8,fillColor:'#f3c37a',fillOpacity:.25},interactive:false}).addTo(map);
  const GC={'森林':'#2f7d32','農地':'#9cc94f','公園綠地':'#e0409a'};
