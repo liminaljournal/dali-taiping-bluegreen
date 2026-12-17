@@ -1306,8 +1306,8 @@ M.mIss={init(){const map=this.map=base('mIss');
  L.geoJSON(D.town,{style:{color:'#9aa3aa',weight:1,fill:false},interactive:false}).addTo(map);
  toggles('mIss',map,{
   '課題二　補綠優先里（D 類）':L.geoJSON(D.vill,{filter:f=>/^D/.test(f.properties.BG_TYPE),style:{color:g2,weight:1,fillColor:g2,fillOpacity:.45},onEachFeature:(f,l)=>tip(l,`${f.properties.TOWNNAME}${f.properties.VILLNAME}｜補綠優先`)}),
-  '課題一　核心區':L.geoJSON(D.node,{filter:f=>f.properties.N_TYPE==='核心區',style:{color:g1,weight:1,fillColor:g1,fillOpacity:.3},interactive:false}),
-  '課題一　可建築分區內綠帶':L.geoJSON(D.gbuild,{style:{color:g1,weight:2,fillColor:g1,fillOpacity:.95},onEachFeature:(f,l)=>tip(l,`${f.properties.G_TYPE}｜${f.properties.ZONE}`)}),
+  '課題一　核心區':L.geoJSON(D.node,{filter:f=>f.properties.N_TYPE==='核心區',style:{color:g1,weight:1,fillColor:g1,fillOpacity:.14},interactive:false}),
+  '課題一　可建築分區內綠帶':L.geoJSON(D.gbuild,{style:{color:'#0b3d1a',weight:3,fillColor:g1,fillOpacity:1},onEachFeature:(f,l)=>tip(l,`${f.properties.G_TYPE}｜${f.properties.ZONE}`)}),
   '課題三　斷裂河岸段':L.geoJSON(D.seg,{filter:f=>f.properties.CONT==='斷裂',style:{color:g3,weight:5,opacity:.95},onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER}｜斷裂段`)}),
   '課題三　自然→人工斷點':L.geoJSON(D.brk,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:7,color:'#fff',weight:1.5,fillColor:g3,fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER}｜自然→人工斷點`)})});
  legend('mIss',[[g1,'課題一　保全：核心區與可建築分區內綠帶'],[g2,'課題二　補綠：D 類里'],[g3,'課題三　串連：斷裂河岸與斷點','line']])}};
