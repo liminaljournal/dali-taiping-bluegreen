@@ -1945,7 +1945,7 @@ section.poster::before{display:none}
 </div>
 <div id="laser"></div><div class="tz" id="tzl" aria-hidden="true"></div><div class="tz" id="tzr" aria-hidden="true"></div>
 <div id="nav"><button id="bp">◀</button><button id="bn">▶</button><button id="bf">全螢幕</button><button id="bl">雷射筆 L</button></div>
-<div id="help">左鍵下一頁、右鍵上一頁｜← → 換頁｜L 雷射筆｜F 全螢幕</div>
+<div id="help">點畫面左側上一頁、其他位置下一頁｜← → 換頁｜L 雷射筆｜F 全螢幕</div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1992,7 +1992,7 @@ function fs(){try{const p=document.fullscreenElement?document.exitFullscreen():d
 const lz=document.getElementById('laser');addEventListener('mousemove',e=>{lz.style.left=e.clientX+'px';lz.style.top=e.clientY+'px'});
 bp.onclick=e=>{e.stopPropagation();show(cur-1)};
 const NOCLICK='#metro,.mapbox,.ctl,.lg,#nav,button,input,select,a,.leaflet-container';
-addEventListener('click',e=>{if(e.button!==0||e.target.closest(NOCLICK))return;if(COARSE){const x=e.clientX/innerWidth;if(x<.35)show(cur-1);else if(x>.65)show(cur+1);return}show(cur+1)});
+addEventListener('click',e=>{if(e.button!==0||e.target.closest(NOCLICK))return;const x=e.clientX/innerWidth;if(x<.35){show(cur-1);return}if(COARSE){if(x>.65)show(cur+1);return}show(cur+1)});
 addEventListener('contextmenu',e=>{if(e.target.closest(NOCLICK))return;e.preventDefault();show(cur-1)});
 bn.onclick=e=>{e.stopPropagation();show(cur+1)};tzl.onclick=e=>{e.stopPropagation();show(cur-1)};tzr.onclick=e=>{e.stopPropagation();show(cur+1)};bf.onclick=fs;bl.onclick=laser;
 // ---------- maps ----------
@@ -3204,7 +3204,7 @@ section.cv{background:#f7f6f1;padding-top:4.6rem}
 </div>
 <div id="laser"></div><div class="tz" id="tzl" aria-hidden="true"></div><div class="tz" id="tzr" aria-hidden="true"></div>
 <div id="nav"><button id="bp">◀</button><button id="bn">▶</button><button id="bf">全螢幕</button><button id="bl">雷射筆 L</button></div>
-<div id="help">左鍵下一頁、右鍵上一頁｜← → 換頁｜L 雷射筆｜F 全螢幕</div>
+<div id="help">點畫面左側上一頁、其他位置下一頁｜← → 換頁｜L 雷射筆｜F 全螢幕</div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -3251,7 +3251,7 @@ function fs(){try{const p=document.fullscreenElement?document.exitFullscreen():d
 const lz=document.getElementById('laser');addEventListener('mousemove',e=>{lz.style.left=e.clientX+'px';lz.style.top=e.clientY+'px'});
 bp.onclick=e=>{e.stopPropagation();show(cur-1)};
 const NOCLICK='#metro,.mapbox,.ctl,.lg,#nav,button,input,select,a,.leaflet-container';
-addEventListener('click',e=>{if(e.button!==0||e.target.closest(NOCLICK))return;if(COARSE){const x=e.clientX/innerWidth;if(x<.35)show(cur-1);else if(x>.65)show(cur+1);return}show(cur+1)});
+addEventListener('click',e=>{if(e.button!==0||e.target.closest(NOCLICK))return;const x=e.clientX/innerWidth;if(x<.35){show(cur-1);return}if(COARSE){if(x>.65)show(cur+1);return}show(cur+1)});
 addEventListener('contextmenu',e=>{if(e.target.closest(NOCLICK))return;e.preventDefault();show(cur-1)});
 bn.onclick=e=>{e.stopPropagation();show(cur+1)};tzl.onclick=e=>{e.stopPropagation();show(cur-1)};tzr.onclick=e=>{e.stopPropagation();show(cur+1)};bf.onclick=fs;bl.onclick=laser;
 // ---------- maps ----------
