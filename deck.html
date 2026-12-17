@@ -664,7 +664,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-:root{--navy:#143d59;--teal:#2a7f8f;--light:#eef3f6;--grey:#6b7278;--dark:#222b33;--red:#b33a2e;--grn:#2e7d4a;--pr:#fbeeec;--pg:#eaf5ee;--org:#c27c0e;--line:#d5dbe0}
+:root{--navy:#143d59;--teal:#3d5a6c;--conn:#2f6fb5;--light:#eef3f6;--grey:#6b7278;--dark:#222b33;--red:#b33a2e;--grn:#2e7d4a;--pr:#fbeeec;--pg:#eaf5ee;--org:#c27c0e;--line:#d5dbe0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#1b2630;overflow:hidden;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;color:var(--dark)}
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100rem;height:56.25rem;background:#fff;overflow:hidden}
@@ -724,15 +724,17 @@ ul li::before{content:"";position:absolute;left:.2rem;top:.55rem;width:.6rem;hei
 .R ul li::before{top:.45rem}
 .card{padding:.7rem 1rem .8rem 1.3rem;margin-top:.8rem;border-left:.4rem solid}
 .card h5{font-size:1.1rem;margin-bottom:.3rem}.card p{font-size:1.05rem;line-height:1.5}
+.card.iss{background:#fff;border-color:var(--c)}.card.iss h5{color:var(--c)}.card.iss.i1{--c:var(--grn)}.card.iss.i2{--c:var(--org)}.card.iss.i3{--c:var(--conn)}
+.jmp{float:right;border:0;background:var(--c);color:#fff;font:700 .8rem/1 inherit;padding:.3rem .6rem;border-radius:.3rem;cursor:pointer}
 .card.red{background:var(--pr);border-color:var(--red)}.card.red h5{color:var(--red)}
-.card.grn{background:var(--pg);border-color:var(--grn)}.card.grn h5{color:var(--grn)}
+.card.grn{background:var(--light);border-color:var(--teal)}.card.grn h5{color:var(--teal)}
 .two.eq>.card{flex:1;margin:0}.card.big h5{font-size:1.5rem;margin-bottom:.8rem}.card.big li{font-size:1.25rem}
-.card.red li::before{background:var(--red)}.card.grn li::before{background:var(--grn)}
+.card.red li::before{background:var(--red)}.card.grn li::before{background:var(--teal)}
 .tbl{width:100%;border-collapse:collapse;font-size:1.2rem}
 .tbl td{padding:1rem 1rem}.tbl tr:nth-child(odd){background:var(--light)}
 .tbl .k{color:var(--navy);font-weight:700;width:8rem}.tbl .b{font-weight:700;width:26rem}
 .tag{display:inline-block;color:#fff;font-weight:700;padding:.25rem 1rem;border-radius:.4rem}
-.tag.g,.blk.g{background:var(--grn)}.tag.o,.blk.o{background:var(--org)}.tag.t,.blk.t{background:var(--teal)}
+.tag.g,.blk.g{background:var(--grn)}.tag.o,.blk.o{background:var(--org)}.tag.t,.blk.t{background:var(--conn)}
 .three{display:flex;gap:1.5rem;margin-bottom:1.5rem}
 .blk{flex:1;color:#fff;padding:1.2rem 1.6rem;min-height:11rem}.blk h3{font-size:2rem;margin-bottom:.6rem}.blk p{font-size:1.2rem;line-height:1.5}
 /* map */
@@ -831,14 +833,14 @@ body.laser #laser{display:block}
 .mob #nav button{font-size:1.3rem;padding:.6rem 1.4rem}
 .mob #bl{display:none}.mob #help{bottom:auto;top:3rem}
 .mob .goal p,.mob .lead,.mob .lead2{font-size:1.3rem}
-.mob section{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}#modes{position:fixed;top:.7rem;right:1rem;z-index:2100;display:flex;gap:6px}#modes a{white-space:nowrap;font:600 13px/1 "Microsoft JhengHei","PingFang TC",sans-serif;color:#fff;background:rgba(20,61,89,.88);text-decoration:none;padding:8px 12px;border-radius:16px}#modes a:hover{background:#2a7f8f}#nav{top:auto!important;bottom:.8rem!important;opacity:.35}.mob #modes{top:auto;bottom:calc(4.4rem + env(safe-area-inset-bottom));left:0;right:0;justify-content:center;width:auto}.mob #modes a{font-size:14px;padding:9px 14px;background:#143d59}.mob .cv-foot{padding-bottom:9rem!important}
+.mob section{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}#modes{position:fixed;top:.7rem;right:1rem;z-index:2100;display:flex;gap:6px}#modes a{white-space:nowrap;font:600 13px/1 "Microsoft JhengHei","PingFang TC",sans-serif;color:#fff;background:rgba(20,61,89,.88);text-decoration:none;padding:8px 12px;border-radius:16px}#modes a:hover{background:#3d5a6c}#nav{top:auto!important;bottom:.8rem!important;opacity:.35}.mob #modes{top:auto;bottom:calc(4.4rem + env(safe-area-inset-bottom));left:0;right:0;justify-content:center;width:auto}.mob #modes a{font-size:14px;padding:9px 14px;background:#143d59}.mob .cv-foot{padding-bottom:9rem!important}
 .cv2{padding:0!important;background:radial-gradient(120% 90% at 0% 0%,#1d5470 0%,#143d59 45%,#0d2a3e 100%)!important;overflow:hidden}
 .cv2 .cv-txt{position:absolute;left:0;top:0;width:47rem;padding:5.2rem 3rem 0 5.5rem}
 .cv2 .kick{font-size:1.1rem;letter-spacing:.08em;color:#8fc3cf;margin-bottom:1.2rem}
 .cv2 h1{font-size:2.6rem;line-height:1.3;white-space:nowrap}.cv2 h1 span{display:inline-block;margin-top:.7rem;font-size:2.1rem;color:#d7ebf0}
 .cv2 .sub{font-size:1.45rem;margin-top:1.6rem}
 .cv-tags{display:flex;gap:.8rem;margin-top:2rem}.cv-tags span{font-size:1.15rem;font-weight:700;padding:.45rem 1.3rem;border-radius:2rem;color:#fff}
-.tg1{background:#2e7d4a}.tg2{background:#2a7f8f}.tg3{background:#b9852a}
+.tg1{background:#2e7d4a}.tg2{background:#2f6fb5}.tg3{background:#c27c0e}
 .cv2 .cv-foot{left:0;right:auto;width:49rem;height:auto;background:rgba(0,0,0,.22);padding:1.8rem 3rem 2rem 5.5rem;font-size:1.1rem;line-height:1.9;border-top:.15rem solid rgba(255,255,255,.12)}
 .cv-show{position:absolute;right:3rem;top:3rem;bottom:3rem;width:46rem;border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 1.5rem 4rem rgba(0,0,0,.45)}
 .edge{position:fixed;top:50%;transform:translateY(-50%);font:200 72px/1 sans-serif;color:rgba(120,140,155,.75);text-shadow:0 0 6px rgba(255,255,255,.6);pointer-events:none;opacity:0;transition:opacity .2s;z-index:1500}
@@ -871,7 +873,7 @@ body.laser #laser{display:block}
 body.oncover #qrfix,.mob #qrfix{display:none}
 .mob .cvqr{display:none}
 .mob .cvcap b{font-size:12.5px}.mob .cvlg{font-size:11px}.mob .cvcap{right:90px}
-.endk{padding:0!important}.endw{position:absolute;left:7rem;top:50%;transform:translateY(-50%);width:52rem}.endqr{position:absolute;right:8rem;top:50%;transform:translateY(-50%)}.endk h1{font-size:5rem}.endk .sub{font-size:1.9rem;line-height:1.6;margin-top:1.4rem}.endn{margin-top:4rem;font-size:1.1rem;line-height:1.9;color:#cfe0e8}.endqr{text-align:center}.endqr img{width:17rem;height:17rem;background:#fff;border-radius:1rem;padding:.6rem}.endqr span{display:block;margin-top:1rem;color:#b8d4dc;font-size:1.1rem}.mob .endk{padding:0!important}.mob .endw{left:24px;right:24px;width:auto}.mob .endk h1{font-size:40px}.mob .endk .sub{font-size:18px}.mob .endn{font-size:13px;margin-top:24px}.mob .endqr{display:none}.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:1rem}.ggrid.g5,.ggrid.g6{grid-template-columns:repeat(3,1fr)}.ggrid.g9{grid-template-columns:repeat(5,1fr);gap:.8rem}.ggrid.g9 .gthumb img{height:10.5rem!important}.gcs{color:#6b7278;font-size:1rem;margin-top:.2rem}.gtabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.gtab{all:unset;cursor:pointer;font-size:.8rem;padding:.25rem .75rem;border-radius:1rem;background:#eef3f6;color:#143d59}.gtab.on{background:#143d59;color:#fff}.gthumb{all:unset;cursor:pointer;background:#fff;border:.1rem solid #d5dbe0;border-radius:.5rem;overflow:hidden;display:flex;flex-direction:column}.gthumb:hover{box-shadow:0 .4rem 1.2rem rgba(20,61,89,.25);border-color:#2a7f8f}.gthumb img{width:100%;height:13.5rem;object-fit:contain;background:#fff}.ggrid.g7 .gthumb img{height:12rem}.ggrid.g5 .gthumb img,.ggrid.g6 .gthumb img{height:12.5rem}.gthumb span{font-size:.92rem;line-height:1.35;padding:.35rem .5rem;color:#143d59;border-top:.1rem solid #eef2f4}.gimg{height:39rem;display:flex;justify-content:center;align-items:center;margin-top:.6rem}.gimg img{max-width:100%;max-height:100%;object-fit:contain;border:.1rem solid #d5dbe0}.gsrc{text-align:center;color:#6b7278;font-size:.95rem;margin-top:.5rem}.gback{position:absolute;right:3rem;top:5.4rem;font:inherit;font-size:.9rem;background:#eef3f6;color:#143d59;border:0;border-radius:1rem;padding:.35rem 1rem;cursor:pointer}.mob .ggrid{grid-template-columns:repeat(2,1fr)!important}.mob .gtabs{flex-wrap:wrap}.mob .gthumb img{height:110px}.mob .gthumb span{font-size:12px}.mob .gimg{height:auto}.mob .gback{position:static;margin-top:10px}body.oncover #tocover{display:none}#tocover{background:#2a7f8f!important}#qrfix{right:330px!important}.cover .gback{background:rgba(255,255,255,.15);color:#fff}.tocg{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem;margin-top:1.4rem}.tocit{all:unset;cursor:pointer;display:flex;align-items:center;gap:1rem;background:#f3f7f9;border-left:.35rem solid #2a7f8f;padding:.8rem 1.2rem;border-radius:.3rem}.tocit:hover{background:#e3eef2}.tocit.apx{border-left-color:#b9852a}.tn{min-width:5.2rem;font-size:1rem;color:#2a7f8f;font-weight:700}.tocit.apx .tn{color:#b9852a}.tt{flex:1;font-size:1.35rem;font-weight:700;color:#143d59}.tt small{display:block;font-size:.9rem;font-weight:400;color:#6b7278;margin-top:.15rem}.tp{font-size:1.1rem;color:#6b7278}#totoc{background:#b9852a!important}body.ontoc #totoc{display:none}#qrfix{right:410px!important}.mob .tocg{grid-template-columns:1fr}.mob .tt{font-size:17px}.mob .tt small{font-size:12px}.mob .tn{font-size:13px;min-width:64px}.mob #modes{gap:4px!important}.mob #modes a{font-size:12px!important;padding:7px 9px!important}</style></head><body>
+.endk{padding:0!important}.endw{position:absolute;left:7rem;top:50%;transform:translateY(-50%);width:52rem}.endqr{position:absolute;right:8rem;top:50%;transform:translateY(-50%)}.endk h1{font-size:5rem}.endk .sub{font-size:1.9rem;line-height:1.6;margin-top:1.4rem}.endn{margin-top:4rem;font-size:1.1rem;line-height:1.9;color:#cfe0e8}.endqr{text-align:center}.endqr img{width:17rem;height:17rem;background:#fff;border-radius:1rem;padding:.6rem}.endqr span{display:block;margin-top:1rem;color:#b8d4dc;font-size:1.1rem}.mob .endk{padding:0!important}.mob .endw{left:24px;right:24px;width:auto}.mob .endk h1{font-size:40px}.mob .endk .sub{font-size:18px}.mob .endn{font-size:13px;margin-top:24px}.mob .endqr{display:none}.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:1rem}.ggrid.g5,.ggrid.g6{grid-template-columns:repeat(3,1fr)}.ggrid.g9{grid-template-columns:repeat(5,1fr);gap:.8rem}.ggrid.g9 .gthumb img{height:10.5rem!important}.gcs{color:#6b7278;font-size:1rem;margin-top:.2rem}.gtabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.gtab{all:unset;cursor:pointer;font-size:.8rem;padding:.25rem .75rem;border-radius:1rem;background:#eef3f6;color:#143d59}.gtab.on{background:#143d59;color:#fff}.gthumb{all:unset;cursor:pointer;background:#fff;border:.1rem solid #d5dbe0;border-radius:.5rem;overflow:hidden;display:flex;flex-direction:column}.gthumb:hover{box-shadow:0 .4rem 1.2rem rgba(20,61,89,.25);border-color:#3d5a6c}.gthumb img{width:100%;height:13.5rem;object-fit:contain;background:#fff}.ggrid.g7 .gthumb img{height:12rem}.ggrid.g5 .gthumb img,.ggrid.g6 .gthumb img{height:12.5rem}.gthumb span{font-size:.92rem;line-height:1.35;padding:.35rem .5rem;color:#143d59;border-top:.1rem solid #eef2f4}.gimg{height:39rem;display:flex;justify-content:center;align-items:center;margin-top:.6rem}.gimg img{max-width:100%;max-height:100%;object-fit:contain;border:.1rem solid #d5dbe0}.gsrc{text-align:center;color:#6b7278;font-size:.95rem;margin-top:.5rem}.gback{position:absolute;right:3rem;top:5.4rem;font:inherit;font-size:.9rem;background:#eef3f6;color:#143d59;border:0;border-radius:1rem;padding:.35rem 1rem;cursor:pointer}.mob .ggrid{grid-template-columns:repeat(2,1fr)!important}.mob .gtabs{flex-wrap:wrap}.mob .gthumb img{height:110px}.mob .gthumb span{font-size:12px}.mob .gimg{height:auto}.mob .gback{position:static;margin-top:10px}body.oncover #tocover{display:none}#tocover{background:#3d5a6c!important}#qrfix{right:330px!important}.cover .gback{background:rgba(255,255,255,.15);color:#fff}.tocg{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem;margin-top:1.4rem}.tocit{all:unset;cursor:pointer;display:flex;align-items:center;gap:1rem;background:#f3f7f9;border-left:.35rem solid #3d5a6c;padding:.8rem 1.2rem;border-radius:.3rem}.tocit:hover{background:#e3eef2}.tocit.apx{border-left-color:#b9852a}.tn{min-width:5.2rem;font-size:1rem;color:#3d5a6c;font-weight:700}.tocit.apx .tn{color:#b9852a}.tt{flex:1;font-size:1.35rem;font-weight:700;color:#143d59}.tt small{display:block;font-size:.9rem;font-weight:400;color:#6b7278;margin-top:.15rem}.tp{font-size:1.1rem;color:#6b7278}#totoc{background:#b9852a!important}body.ontoc #totoc{display:none}#qrfix{right:410px!important}.mob .tocg{grid-template-columns:1fr}.mob .tt{font-size:17px}.mob .tt small{font-size:12px}.mob .tn{font-size:13px;min-width:64px}.mob #modes{gap:4px!important}.mob #modes a{font-size:12px!important;padding:7px 9px!important}</style></head><body>
 <div id="prog"></div>
 <div id="stage"><div id="metro" class="off"><div class="ln"></div><div class="done"></div></div>
 <section data-owner="＿＿＿＿" class="cover cv2">
@@ -879,7 +881,7 @@ body.oncover #qrfix,.mob #qrfix{display:none}
 <div class="cv-txt"><p class="kick">第四組 景觀藍綠｜115-1 空間資訊整合應用專論</p><div class="bar"></div><h1>大里溪水系山—河—城藍綠串連<br><span>大里、太平藍綠網絡斷點與<br>保全、串連、補綠策略</span></h1>
 <p class="sub">山林與市區之間，藍綠網絡斷在哪裡？要怎麼接回來？</p><div class="cv-tags"><span class="tg1">保全</span><span class="tg2">串連</span><span class="tg3">補綠</span></div><div class="cvqr"><img src="img/qr.png" alt="網站 QR code"><span>掃描開啟<br>簡報與報告書</span></div></div>
 <div class="cv-foot"><p>範圍：臺中市大里區、太平區 66 里，14,959 ha｜115.12.19</p><p>報告人：黃漢琳</p><p>組員：施辰霖、張祐甄、游傳覺、賴嘉怡、廖佳怡</p></div></section>
-<section class="tocs" id="tocx"><div class="hd"><span class="chip">目錄</span></div><h2>目錄</h2><div class="tocg"><button class="tocit" data-go="toc0"><span class="tn">第一章</span><span class="tt">緒論<small>研究範圍、核心問題與研究流程</small></span><span class="tp">3</span></button><button class="tocit" data-go="toc1"><span class="tn">第二章</span><span class="tt">藍綠現況<small>綠帶分布與可建築分區內的綠帶</small></span><span class="tp">5</span></button><button class="tocit" data-go="toc2"><span class="tn">第三章</span><span class="tt">河岸與生態連結<small>河岸連續性與河川區域</small></span><span class="tp">7</span></button><button class="tocit" data-go="toc3"><span class="tn">延伸分析</span><span class="tt">河岸與聚落<small>河岸自然度、二十年演變、聚落與河岸</small></span><span class="tp">9</span></button><button class="tocit" data-go="toc4"><span class="tn">第五章</span><span class="tt">空間發展構想<small>綜合網絡、村里分類、概念框架</small></span><span class="tp">12</span></button><button class="tocit" data-go="toc5"><span class="tn">第四章</span><span class="tt">課題與對策<small>課題—對策對照表</small></span><span class="tp">15</span></button><button class="tocit" data-go="toc6"><span class="tn">結論</span><span class="tt">東守、西接、交界補<small>結論與示範流域</small></span><span class="tp">16</span></button><button class="tocit" data-go="toc7"><span class="tn">　</span><span class="tt">謝謝聆聽<small></small></span><span class="tp">17</span></button><button class="tocit apx" data-go="toc8"><span class="tn">附錄</span><span class="tt">問答備用<small>規劃依據、研究目標、指標分圖、延伸分析、敏感度分析</small></span><span class="tp">18</span></button><button class="tocit apx" data-go="galx"><span class="tn">附錄</span><span class="tt">圖集<small>全部圖面與分區細圖，分類縮圖一覽</small></span><span class="tp">29</span></button></div></section>
+<section class="tocs" id="tocx"><div class="hd"><span class="chip">目錄</span></div><h2>目錄</h2><div class="tocg"><button class="tocit" data-go="toc0"><span class="tn">第一章</span><span class="tt">緒論<small>研究範圍、核心問題與研究流程</small></span><span class="tp">3</span></button><button class="tocit" data-go="toc1"><span class="tn">第二章</span><span class="tt">藍綠現況<small>綠帶分布與可建築分區內的綠帶</small></span><span class="tp">5</span></button><button class="tocit" data-go="toc2"><span class="tn">第三章</span><span class="tt">河岸與生態連結<small>河岸連續性與河川區域</small></span><span class="tp">7</span></button><button class="tocit" data-go="toc3"><span class="tn">延伸分析</span><span class="tt">河岸與聚落<small>河岸自然度、二十年演變、聚落與河岸</small></span><span class="tp">9</span></button><button class="tocit" data-go="toc4"><span class="tn">第五章</span><span class="tt">空間發展構想<small>綜合網絡、村里分類、概念框架</small></span><span class="tp">12</span></button><button class="tocit" data-go="toc5m"><span class="tn">第四章</span><span class="tt">課題與對策<small>課題—對策對照表</small></span><span class="tp">16</span></button><button class="tocit" data-go="toc6"><span class="tn">結論</span><span class="tt">東守、西接、交界補<small>結論與示範流域</small></span><span class="tp">18</span></button><button class="tocit" data-go="toc7"><span class="tn">　</span><span class="tt">謝謝聆聽<small></small></span><span class="tp">19</span></button><button class="tocit apx" data-go="toc8"><span class="tn">附錄</span><span class="tt">問答備用<small>規劃依據、研究目標、指標分圖、延伸分析、敏感度分析</small></span><span class="tp">20</span></button><button class="tocit apx" data-go="galx"><span class="tn">附錄</span><span class="tt">圖集<small>全部圖面與分區細圖，分類縮圖一覽</small></span><span class="tp">31</span></button></div></section>
 <section data-owner="＿＿＿＿" class="fig" id="toc0"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>研究範圍與核心問題</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="mapR" class="map"></div><div class="lg" id="mapRl"></div><span class="live">互動地圖</span></div>
 <p class="cap"><b>圖 1-1　研究範圍：臺中市大里區、太平區 66 里</b>｜資料來源：村里界與人口（115 年 9 月）、114 年都市計畫圖、OSM 水系與道路（2026 年 11 月）</p></div>
@@ -895,43 +897,43 @@ body.oncover #qrfix,.mob #qrfix{display:none}
 <div class="two"><div class="L"><div class="mapbox"><div id="m4" class="map"></div><div class="ctl" id="m4c"></div><div class="lg" id="m4l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-1　大里、太平綠帶分布與國土生態綠網保育軸帶</b>｜資料來源：國土利用現況調查（109–110 年）、國土生態綠網保育軸帶（114 年 1141 版）</p></div>
 <div class="R"><div class="num"><b>65.4%</b><span>兩區綠覆率；森林幾乎全在太平山區</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>綠帶 9,779 ha：森林 5,785、農地 3,894、公園 99 ha</li><li>大里只剩西南平原農田，3,560 塊農地有 2,380 塊不到 0.5 ha</li><li>綠網保育軸帶 3,030 ha，其中 803 ha 是農地</li></ul>
-<div class="card red"><h5>課題一｜現有綠帶面臨流失</h5><p>東側山林與綠網軸帶是保全主體；軸帶內 803 ha 農地缺乏保育誘因</p></div>
+<div class="card iss i1"><h5>課題一｜現有綠帶面臨流失<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>東側山林與綠網軸帶是保全主體；軸帶內 803 ha 農地缺乏保育誘因</p></div>
 <div class="card grn"><h5>對策</h5><p>山區綠帶以維護為主；軸帶內農地推動友善生產，不新增人工構造物</p></div></div></div></section>
 <section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第二章 藍綠現況</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">180 公頃綠帶在可建築分區，最可能先消失</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m9" class="map"></div><div class="ctl" id="m9c"></div><div class="lg" id="m9l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-4　大里、太平可建築分區內的綠帶</b>｜資料來源：國土利用現況調查（109–110 年）、114 年都市計畫圖、非都市土地使用地</p></div>
 <div class="R"><div class="num"><b>180 ha</b><span>位於住宅區、商業區等可建築分區的綠帶</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>97% 的綠帶在保育、農業性質分區</li><li>可建築分區內：農地 137、森林 38、公園 5 ha</li><li>最多：大里里 33、東昇里 25、東和里 20 ha</li></ul>
-<div class="card red"><h5>課題一｜現有綠帶面臨流失</h5><p>住宅區、商業區內 180 ha 綠帶依法可開發，會隨開發流失</p></div>
+<div class="card iss i1"><h5>課題一｜現有綠帶面臨流失<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>住宅區、商業區內 180 ha 綠帶依法可開發，會隨開發流失</p></div>
 <div class="card grn"><h5>對策</h5><p>開發時要求公園綠地留設與綠化，補回綠覆（與居住組合作）</p></div></div></div></section>
 <section class="fig" data-owner="黃漢琳" id="toc2"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？</span></div><h2 class="sm">大里溪 23 段河岸有 22 段斷裂</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="mapA" class="map"></div><div class="ctl" id="mapAc"></div><div class="lg" id="mapAl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-1　大里、太平主要河川河岸綠帶連續性</b>｜資料來源：國土利用現況調查（109–110 年）、OSM 水系線（2026 年 11 月）</p></div>
 <div class="R"><div class="num"><b>22 / 23</b><span>大里溪河岸斷裂段數（500 m 一段）</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>106 段：連續 46、部分連續 13、斷裂 47</li><li>大里溪最長連續斷裂 16 段，約 8 km</li><li>頭汴坑溪 10 段「部分連續」，兩岸還有農地</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>河道連續，兩岸卻是道路、工廠與住宅</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>河道連續，兩岸卻是道路、工廠與住宅</p></div>
 <div class="card grn"><h5>對策</h5><p>先補頭汴坑溪「部分連續」河段；堤頂與高灘地綠化</p></div></div></div></section>
 <section class="fig" data-owner="施辰霖"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？（延伸）</span></div><h2 class="sm">27 段人工河岸不在河川區域內，現行法規管不到</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m28" class="map"></div><div class="ctl" id="m28c"></div><div class="lg" id="m28l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-4　大里溪集水區人工河岸與河川區域</b>｜資料來源：中央管河川區域線（水利署，2026 年）、國土利用現況調查（109–110 年）</p></div>
 <div class="R"><div class="num"><b>27 段</b><span>河川區域外的人工河岸（共 126 段）</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>河川區域內 68、部分重疊 31、區域外 27 段</li><li>區域內屬第三河川分署管理，可納入河川治理或環境管理計畫改善（水利法 §78-2）</li><li>區域外者多在中央管河段上游</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>河川區域外的人工河岸，本組未見現行法規要求退縮或綠化</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>河川區域外的人工河岸，本組未見現行法規要求退縮或綠化</p></div>
 <div class="card grn"><h5>對策</h5><p>區域內由河川分署施作；區域外靠都市計畫通檢、出流管制與開發審議</p></div></div></div></section>
 <section class="fig" data-owner="廖佳怡" id="toc3"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題二 河岸在哪裡斷掉？（延伸）</span></div><h2 class="sm">河岸自然度：五條溪一出山口，自然度隨即大幅下降</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m22" class="map"></div><div class="ctl" id="m22c"></div><div class="lg" id="m22l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-5　大里溪集水區河岸自然度</b>｜資料來源：國土利用現況調查（109–110 年）（集水區其餘以 WMTS 圖磚判釋）、水利署河川面</p></div>
 <div class="R"><div class="num"><b>126 個</b><span>集水區 301 個河岸單元中的人工單元</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>自然 108／半自然 49／人工 126</li><li>山區源頭→盆地：草湖溪 85%→31%、旱溪 68%→12%</li><li>自然度＝河岸 50 m 內未經建設土地的比例</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>河川一出山口，兩岸就被開發，自然度大幅下降</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>河川一出山口，兩岸就被開發，自然度大幅下降</p></div>
 <div class="card grn"><h5>對策</h5><p>山區源頭維持、盆地河段修補；人工單元列為優先修補清單</p></div></div></div></section>
 <section class="fig" data-owner="賴嘉怡"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題二 河岸在哪裡斷掉？（延伸）</span></div><h2 class="sm">河岸自然度演變：二十年間 79 個單元轉為人工，集中在盆地段</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m24" class="map"></div><div class="ctl" id="m24c"></div><div class="lg" id="m24l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-7　大里溪集水區河岸自然度演變（2006 年至今）</b>｜資料來源：國土利用現況調查（2006 年、109–110 年）</p></div>
 <div class="R"><div class="num"><b>79 個</b><span>2006 年至今轉為人工的河岸單元</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>兩期可比較 278 個單元：下降 109、維持 164、改善 5</li><li>盆地段劣化：大里溪 28／41、旱溪 24／50、草湖溪 14／21</li><li>山區源頭大致維持</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>人工化仍在盆地持續發生，不只是既有問題</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>人工化仍在盆地持續發生，不只是既有問題</p></div>
 <div class="card grn"><h5>對策</h5><p>盆地段新開發納入出流管制與開發審議，避免再人工化</p></div></div></div></section>
 <section class="fig" data-owner="施辰霖"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題三 哪裡保全、串連、補綠？（延伸）</span></div><h2 class="sm">聚落與河岸：391 處臨河聚落中，153 處鄰近的只是人工河岸</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m25" class="map"></div><div class="ctl" id="m25c"></div><div class="lg" id="m25l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-8　大里溪集水區聚落與河岸關係</b>｜資料來源：國土利用現況調查（109–110 年）、水利署河川面</p></div>
 <div class="R"><div class="num"><b>153 處</b><span>臨河但只鄰近人工河岸的待改善聚落</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>聚落 723 處，河岸 500 m 內 391 處</li><li>親水生態節點 238 處</li><li>待改善最多：大里溪 58、頭汴坑溪 38</li></ul>
-<div class="card red"><h5>課題二｜人口密集的里缺綠、缺公園</h5><p>臨河不等於可親水：堤防、護岸擋住居民</p></div>
+<div class="card iss i2"><h5>課題二｜人口密集的里缺綠、缺公園<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>臨河不等於可親水：堤防、護岸擋住居民</p></div>
 <div class="card grn"><h5>對策</h5><p>待改善聚落旁的河段優先做堤頂步道與親水節點（與交通組合作）</p></div></div></div></section>
 <section class="fig" data-owner="黃漢琳" id="toc4"><div class="hd"><span class="chip">第五章 空間發展構想</span><span class="q">問題三 哪裡保全、串連、補綠？</span></div><h2 class="sm">山林是一整塊，平原只剩河道這幾條線</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="mapB" class="map"></div><div class="ctl" id="mapBc"></div><div class="lg" id="mapBl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 5-1　大里、太平藍綠綜合網絡</b>｜資料來源：國土利用現況調查（109–110 年）、國土生態綠網、前期淹水潛勢成果</p></div>
@@ -941,7 +943,7 @@ body.oncover #qrfix,.mob #qrfix{display:none}
 <div class="card grn"><h5>對策</h5><p>保全山林、沿河道串連、補綠市區；大里西南農地兼滯洪（與災害組合作）</p></div></div></div></section>
 <section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第四章 課題與對策</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">綠覆率高，不等於有公園可用</h2>
 <div class="figbox"><img src="img/m37.jpg" alt="圖 4-5"></div><p class="cap"><b>圖 4-5　各里綠覆率與每人公園綠地對比</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p>
-<div class="two eq" style="flex:none;margin-top:.4rem"><div class="card red"><h5>課題二｜看得見的綠，不一定用得到</h5><p>大里里綠覆率 49%，每人公園綠地卻不足 1 m²</p></div>
+<div class="two eq" style="flex:none;margin-top:.4rem"><div class="card iss i2"><h5>課題二｜看得見的綠，不一定用得到<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>大里里綠覆率 49%，每人公園綠地卻不足 1 m²</p></div>
 <div class="card grn"><h5>對策</h5><p>補綠要同時看綠覆率與公園綠地，據此把 66 里分為 A–D 四類</p></div></div></section>
 <section class="fig" data-owner="黃漢琳"><div class="hd"><span class="chip">第五章 空間發展構想</span><span class="q">問題三 哪裡保全、串連、補綠？</span></div><h2 class="sm">六成人口住在「補綠優先」的里</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="mapC" class="map"></div><div class="ctl" id="mapCc"></div><div class="lg" id="mapCl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 5-2　大里、太平 66 里藍綠類型</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p></div>
@@ -955,6 +957,12 @@ body.oncover #qrfix,.mob #qrfix{display:none}
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>修補：126 個人工單元、5 處斷點</li><li>廊道 12.2 km、阻斷段 4 處；跨河串連節點 48 處</li><li>示範流域：頭汴坑溪</li></ul>
 <div class="card red"><h5>策略｜對策空間化</h5><p>三個課題的對策要落到地圖上，並寫出執行途徑</p></div>
 <div class="card grn"><h5>對策</h5><p>保全源頭（課題一）、修補交界（課題三）、串連盆地與補綠（課題二、三）</p></div></div></div></section>
+<section class="fig" data-owner="＿＿＿＿" id="toc5m"><div class="hd"><span class="chip">第四章 課題與對策</span><span class="q">三個課題在哪裡</span></div><h2 class="sm">三個課題各有一塊空間：山林保全、市區補綠、河岸串連</h2>
+<div class="two"><div class="L"><div class="mapbox"><div id="mIss" class="map"></div><div class="ctl" id="mIssc"></div><div class="lg" id="mIssl"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 4-6　三個課題的空間分布</b>｜資料來源：本組分析綜整（國土利用現況調查 109–110 年、114 年都市計畫圖、村里人口 115 年 9 月、OSM 水系線）</p></div>
+<div class="R"><h4 class="teal">這張圖告訴我們什麼</h4>
+<div class="card iss i1"><h5>課題一｜現有綠帶面臨流失<button class="jmp" data-go="toc5">對照表 ›</button></h5><p>可建築分區內綠帶 180 ha；東側山林與軸帶是保全主體</p></div>
+<div class="card iss i2"><h5>課題二｜人口密集的里缺綠<button class="jmp" data-go="toc5">對照表 ›</button></h5><p>34 個里（25.3 萬人）屬補綠優先，集中大里、太平市區</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">對照表 ›</button></h5><p>大里溪 23 段河岸有 22 段斷裂；全區 47 段斷裂、5 處自然→人工斷點</p></div></div></div></section>
 <section data-owner="＿＿＿＿" id="toc5"><div class="hd"><span class="chip">第四章 課題與對策</span></div><h2>課題—對策對照表</h2><table class="tbl t5"><tr class="th"><td>課題</td><td></td><td>空間位置</td><td>圖上的證據</td><td>對策</td><td>對應手冊策略</td></tr><tr><td class="k">課題一<br><span class="tag g">保全</span></td><td class="b">現有綠帶面臨流失</td><td>太平東側核心區（5,495 ha）與綠網軸帶；可建築分區內綠帶 180 ha（大里里 33、東昇里 25、東和里 20 ha）</td><td class="ev">圖 2-1、2-4</td><td>山區綠帶以維護為主、軸帶農地友善生產；開發時留設公園綠地、補回綠覆</td><td class="mn">②綠帶維護：避免開發破壞、減少人工構造物；綠覆面積零減損</td></tr><tr><td class="k">課題二<br><span class="tag o">補綠</span></td><td class="b">人口密集的里缺綠、缺公園</td><td>D 類 34 里（25.3 萬人），集中大里與太平市區；29 里每人公園綠地不到 1 m²</td><td class="ev">圖 2-2、2-3、5-2</td><td>學校、公有地、河川區轉作公園與生態跳島；綠覆率 5% 以下的里優先</td><td class="mn">②綠帶維護：公園綠化、種植原生種，形成生態跳島</td></tr><tr><td class="k">課題三<br><span class="tag t">串連</span></td><td class="b">藍綠網絡在山麓線斷掉</td><td>大里溪 22／23 段斷裂；勤益里等道路斷點；河川區域外 27 段人工河岸</td><td class="ev">圖 3-1、3-3、3-4</td><td>先補頭汴坑溪部分連續河段；斷點現地調查；區域內由河川分署、區域外靠都市計畫通檢與審議</td><td class="mn">③藍綠串聯；①藍帶維護</td></tr></table></section>
 <section data-owner="＿＿＿＿" data-concl="1" id="toc6"><div class="hd"><span class="chip">第五章 空間發展構想</span></div><h2>結論：東守、西接、交界補</h2>
 <div class="three"><div class="blk g"><h3>保全｜課題一</h3><p>太平東側核心區 5,495 ha 與綠網軸帶，以維護為主</p></div><div class="blk t"><h3>串連｜課題三</h3><p>沿河道接回山林；先做頭汴坑溪，道路斷點現地調查</p></div><div class="blk o"><h3>補綠｜課題二</h3><p>D 類 34 里優先；可建築分區 180 ha 開發時補回綠覆</p></div></div>
@@ -971,25 +979,25 @@ body.oncover #qrfix,.mob #qrfix{display:none}
 <div class="two"><div class="L"><div class="mapbox"><div id="m5" class="map"></div><div class="ctl" id="m5c"></div><div class="lg" id="m5l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-2　大里、太平 66 里綠覆率</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p></div>
 <div class="R"><div class="num"><b>22 里</b><span>綠覆率不到 5%，共 16.8 萬人</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>大里區 23.8%、太平區 75.4%</li><li>低綠覆的里全在大里與太平市區</li><li>大里里 49% 多是農地：綠覆率只說量，不說類型</li></ul>
-<div class="card red"><h5>課題二｜人口密集的里缺綠、缺公園</h5><p>人口最密的里綠最少，22 里綠覆率不到 5%</p></div>
+<div class="card iss i2"><h5>課題二｜人口密集的里缺綠、缺公園<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>人口最密的里綠最少，22 里綠覆率不到 5%</p></div>
 <div class="card grn"><h5>對策</h5><p>以綠覆率 5% 以下的里為補綠對象，追蹤「綠覆面積零減損」</p></div></div></div><button class="gback" data-go="galx">← 回圖集</button></section>
 <section class="fig apxs" data-owner="黃漢琳"><div class="hd"><span class="chip">第二章 藍綠現況</span><span class="q">問題一 藍綠在哪裡、缺在哪裡？</span></div><h2 class="sm">29 個里每人公園綠地不到 1 m²</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m6" class="map"></div><div class="ctl" id="m6c"></div><div class="lg" id="m6l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 2-3　大里、太平 66 里每人公園綠地面積</b>｜資料來源：國土利用現況調查（109–110 年）、村里人口（115 年 9 月）</p></div>
 <div class="R"><div class="num"><b>29 里</b><span>每人公園綠地不到 1 m²，共 17.7 萬人</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>兩區平均每人 2.4 m²</li><li>6 個里完全沒有公園綠地</li><li>綠覆率高的里，公園綠地未必多</li></ul>
-<div class="card red"><h5>課題二｜人口密集的里缺綠、缺公園</h5><p>有綠不等於有公園：農地與山林看得到但進不去</p></div>
+<div class="card iss i2"><h5>課題二｜人口密集的里缺綠、缺公園<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>有綠不等於有公園：農地與山林看得到但進不去</p></div>
 <div class="card grn"><h5>對策</h5><p>盤點學校、公有閒置地、河川區，轉作公園或生態跳島（與公設組合作）</p></div></div></div><button class="gback" data-go="galx">← 回圖集</button></section>
 <section class="fig apxs" data-owner="黃漢琳"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？</span></div><h2 class="sm">河道是穿過建成區唯一的低阻力帶</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m15" class="map"></div><div class="ctl" id="m15c"></div><div class="lg" id="m15l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-2　大里、太平生態阻力面（10 m 網格）</b>｜資料來源：國土利用現況調查（109–110 年）；阻力值為課堂教學設定</p></div>
 <div class="R"><div class="num"><b>72%</b><span>低阻力（1–5）面積占比</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>高阻力集中在山麓線以西</li><li>大里溪、頭汴坑溪、草湖溪從山區伸進市區</li><li>太平山區道路把森林切成 1,307 塊</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>平原上除了河道，幾乎沒有可以穿越的通道</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>平原上除了河道，幾乎沒有可以穿越的通道</p></div>
 <div class="card grn"><h5>對策</h5><p>把河道當作生態廊道的骨幹經營</p></div></div></div><button class="gback" data-go="galx">← 回圖集</button></section>
 <section class="fig apxs" data-owner="黃漢琳"><div class="hd"><span class="chip">第三章 河岸與生態連結</span><span class="q">問題二 河岸在哪裡斷掉？</span></div><h2 class="sm">長廊道都沿河道走，斷點都在道路上</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m16" class="map"></div><div class="ctl" id="m16c"></div><div class="lg" id="m16l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-3　大里、太平生態廊道與斷點</b>｜資料來源：國土利用現況調查（109–110 年）、OSM 道路（2026 年 11 月）；阻力值為課堂教學設定</p></div>
 <div class="R"><div class="num"><b>250 m</b><span>勤益里斷點中屬於道路的長度（全長 614 m）</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>核心區 2 處 5,495 ha、跳島 57 處、廊道 28 條 17.5 km</li><li>最長廊道 5.1 km，69% 走在河道上</li><li>最急斷點：核心區往坪林森林公園</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>廊道斷點都在道路上，距離短但最難通過</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>廊道斷點都在道路上，距離短但最難通過</p></div>
 <div class="card grn"><h5>對策</h5><p>斷點列為現地調查點，評估橋下空間、綠帶或生態通道（與交通組合作）</p></div></div></div><button class="gback" data-go="galx">← 回圖集</button></section>
 <section class="apxs" data-owner="＿＿＿＿"><div class="hd"><span class="chip">第一章 緒論</span></div><h2>規劃依據：手冊要求什麼，本研究怎麼做</h2>
 <div class="mhead"><div></div><div></div><div>《鄉村地區計畫規劃作業手冊》景觀小節（參、二、（一）8）</div><div></div><div>本研究對應分析與成果</div><div>對應圖</div></div>
@@ -999,19 +1007,19 @@ body.oncover #qrfix,.mob #qrfix{display:none}
 <div class="two"><div class="L"><div class="mapbox"><div id="m23" class="map"></div><div class="ctl" id="m23c"></div><div class="lg" id="m23l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-6　大里溪集水區水系三段與斷點</b>｜資料來源：國土利用現況調查（109–110 年）、內政部 20 m DEM</p></div>
 <div class="R"><div class="num"><b>5 處</b><span>自然→人工的斷點，全在交界處與盆地</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>交界處自然度：大里溪 18%、旱溪 37%、廍子溪 40%</li><li>草湖溪 50%、頭汴坑溪 79%，都沒有斷點</li><li>以坡度 5° 與匯流點 3 km 分出山區、匯流、盆地三段</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>斷點集中在山區與市區交界，是串連的關鍵位置</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>斷點集中在山區與市區交界，是串連的關鍵位置</p></div>
 <div class="card grn"><h5>對策</h5><p>交界處列為修補優先區；頭汴坑溪條件最好，作為示範流域</p></div></div></div><button class="gback" data-go="galx">← 回圖集</button></section>
 <section class="apxs fig" data-owner="黃漢琳"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">問題三 哪裡保全、串連、補綠？（延伸）</span></div><h2 class="sm">文化資產：5 處在河岸 600 m 內，可直接納入河岸步道</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m26" class="map"></div><div class="ctl" id="m26c"></div><div class="lg" id="m26l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-9　大里溪集水區文化資產與河岸距離</b>｜資料來源：文化部文化資產局公告點位、國土利用現況調查（109–110 年）</p></div>
 <div class="R"><div class="num"><b>5 處</b><span>距河岸 600 m 內的指定或登錄文化資產</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>文化資產 13 處：古蹟 4、歷史建築 8、文化景觀 1</li><li>頭汴坑警察官吏派出所 67 m、邱先甲墓園 92 m</li><li>太平買菸場、大里菸草再乾燥場緊鄰河岸</li></ul>
-<div class="card red"><h5>課題三｜藍綠網絡在山麓線斷掉</h5><p>串連只談生態，缺少讓人走進河岸的理由</p></div>
+<div class="card iss i3"><h5>課題三｜藍綠網絡在山麓線斷掉<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>串連只談生態，缺少讓人走進河岸的理由</p></div>
 <div class="card grn"><h5>對策</h5><p>緊鄰者納入河岸步道，較遠者以支線連接</p></div></div></div><button class="gback" data-go="galx">← 回圖集</button></section>
 <section class="apxs fig" data-owner="游傳覺"><div class="hd"><span class="chip">延伸分析 河岸與聚落</span><span class="q">跨面向疊合（災害潛勢）</span></div><h2 class="sm">淹水 0.5 m 以上的 40 公頃有一半是農地，核心區兩成在坡地災害潛勢內</h2>
 <div class="two"><div class="L"><div class="mapbox"><div id="m20" class="map"></div><div class="ctl" id="m20c"></div><div class="lg" id="m20l"></div><span class="live">互動地圖</span></div><p class="cap"><b>圖 3-10　大里、太平綠帶與災害潛勢疊合</b>｜資料來源：國土利用現況調查（109–110 年）、前期淹水與坡地災害潛勢成果（課堂提供圖層）</p></div>
 <div class="R"><div class="num"><b>39.9 ha</b><span>淹水 ≥ 0.5 m 範圍內的綠帶，其中農地 22.4 ha</span></div>
 <h4 class="teal">這張圖告訴我們什麼</h4><ul><li>夏田里 28.0 ha、大里里 8.4 ha</li><li>核心區 5,495 ha 中 1,247 ha 在坡地災害潛勢內</li><li>保育與防災在山區目標一致</li></ul>
-<div class="card red"><h5>課題一｜現有綠帶面臨流失</h5><p>大里西南農地同時是綠帶與滯洪空間，流失就同時失去兩種功能</p></div>
+<div class="card iss i1"><h5>課題一｜現有綠帶面臨流失<button class="jmp" data-go="toc5">課題對照表 ›</button></h5><p>大里西南農地同時是綠帶與滯洪空間，流失就同時失去兩種功能</p></div>
 <div class="card grn"><h5>對策</h5><p>大里西南農地維持農用兼滯洪（與災害組合作）</p></div></div></div><button class="gback" data-go="galx">← 回圖集</button></section>
 <section class="apxs" data-owner="＿＿＿＿"><div class="hd"><span class="chip">第六章 敏感度分析</span></div><h2>哪些結論穩定、哪些要保留說明</h2><div class="two eq">
 <div class="card grn big"><h5>穩定的結論</h5><ul><li>E5 環帶寬 50／100／200 m：斷裂段 55／47／44</li><li>E5 門檻換三組：斷裂段 42–52</li><li>E6 合併距離 25／100 m：與 50 m 重疊 92%／83%</li><li>村里門檻換三組：27 里（20.5 萬人）始終是 D 類</li><li>河川區域外 27 段，換門檻不變</li></ul></div>
@@ -1203,10 +1211,10 @@ M.m15={init(){const map=this.map=base('m15');map.createPane('rast').style.zIndex
  legend('m15',[['#1a5e2d','1 森林'],['#4caf50','3 公園綠地'],['#d9e89b','5 農地、草生地、河道'],['#fdd078','30 農業設施、堤防、裸露地'],['#f48c3c','50 一般道路'],['#d63c28','60 公共、遊憩設施'],['#6e0a14','100 建築、主要道路、鐵路']],'阻力值為課堂教學設定')}};
 M.m16={init(){const map=this.map=base('m16');
  L.geoJSON(D.node,{style:f=>({color:f.properties.N_TYPE==='核心區'?'#0b3d1a':'#2e7d4a',weight:1,fillColor:f.properties.N_TYPE==='核心區'?'#2f7d32':'#7cc47f',fillOpacity:.55}),onEachFeature:(f,l)=>tip(l,`${f.properties.N_TYPE}｜${(+f.properties.HAB_HA).toFixed(1)} ha`)}).addTo(map);
- const GC={'暢通':['#7b3fa0',null],'短斷點':['#f08a00','6 4'],'長斷點':['#d0342c','6 4']};
+ const GC={'暢通':['#7b3fa0',null],'短斷點':['#f08a8a','6 4'],'長斷點':['#d0342c','6 4']};
  L.geoJSON(D.cor,{style:f=>({color:GC[f.properties.GRADE][0],weight:3.5,dashArray:GC[f.properties.GRADE][1]}),onEachFeature:(f,l)=>tip(l,`廊道 ${f.properties.C_ID}｜${Math.round(f.properties.LEN_M)} m｜${f.properties.GRADE}`)}).addTo(map);
  L.geoJSON(D.gap,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6,color:'#fff',weight:1.5,fillColor:'#e8111a',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`斷點｜${f.properties.VILLNAME}｜${f.properties.GAP_M} m`)}).addTo(map);
- legend('m16',[['#2f7d32','核心區（2 處）'],['#7cc47f','跳島（57 處）'],['#7b3fa0','廊道：暢通','line'],['#f08a00','廊道：短斷點','line'],['#d0342c','廊道：長斷點','line'],['#e8111a','斷點','dot']])}};
+ legend('m16',[['#2f7d32','核心區（2 處）'],['#7cc47f','跳島（57 處）'],['#7b3fa0','廊道：暢通','line'],['#f08a8a','廊道：短斷點','line'],['#d0342c','廊道：長斷點','line'],['#e8111a','斷點','dot']])}};
 M.m28={init(){const map=this.map=baseC('m28');
  L.geoJSON(D.ra,{style:{color:'#3a86c8',weight:1,fillColor:'#9fd0f0',fillOpacity:.35},interactive:false}).addTo(map);
  const RC={'區域內':'#1f6fb4','部分':'#8e6fd1','區域外':'#d0342c'};
@@ -1214,11 +1222,11 @@ M.m28={init(){const map=this.map=baseC('m28');
  legend('m28',[['#9fd0f0','中央管河川區域（2026 年）'],['#1f6fb4','人工河岸：區域內 68'],['#8e6fd1','人工河岸：部分重疊 31'],['#d0342c','人工河岸：區域外 27'],['#cfd4d8','自然、半自然河岸']])}};
 M.m22={init(){const map=this.map=baseC('m22');units(map,p=>NC[p.CLS_W]||'#cfd4d8',uTip);
  legend('m22',[[NC['自然'],'自然 108'],[NC['半自然'],'半自然 49'],[NC['人工'],'人工 126'],['#cfd4d8','幾乎全為河道，不分級 18']],'點選河岸單元看自然度')}};
-M.m23={init(){const map=this.map=baseC('m23');const SC={'山區源頭':'#3a6fd8','匯流段':'#8e44ad','盆地河段':'#f08a00'};
+M.m23={init(){const map=this.map=baseC('m23');const SC={'山區源頭':'#4f6272','匯流段':'#8e44ad','盆地河段':'#8d6e63'};
  units(map,p=>SC[p.SEG]||'#cfd4d8',p=>uTip(p));
- L.geoJSON(D.conf,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:8,color:'#1f4fa0',weight:3,fillColor:'#fff',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER} 山區平地交界｜交界處自然度 ${(+f.properties.NAT_3U).toFixed(0)}%`)}).addTo(map);
+ L.geoJSON(D.conf,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:8,color:'#143d59',weight:3,fillColor:'#fff',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER} 山區平地交界｜交界處自然度 ${(+f.properties.NAT_3U).toFixed(0)}%`)}).addTo(map);
  L.geoJSON(D.brk,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:7,color:'#fff',weight:1.5,fillColor:'#111',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`自然→人工斷點｜${f.properties.RIVER}｜${f.properties.SEG}`)}).addTo(map);
- legend('m23',[['#3a6fd8','山區源頭'],['#8e44ad','匯流段'],['#f08a00','盆地河段'],['#1f4fa0','山區平地交界（點選看自然度）','dot'],['#111','自然→人工斷點（5 處）','dot']])}};
+ legend('m23',[['#4f6272','山區源頭'],['#8e44ad','匯流段'],['#8d6e63','盆地河段'],['#143d59','山區平地交界（點選看自然度）','dot'],['#111','自然→人工斷點（5 處）','dot']])}};
 M.m24={init(){const map=this.map=baseC('m24');const VC={'劣化':'#d0342c','不變':'#cfd4d8','改善':'#2e8b3e'};let mode='變化';
  const lyr=units(map,p=>VC[p['變化']]||'#cfd4d8',p=>`<b>${p.RIVER}｜單元 ${p.UID}</b><br>2006 年：${p.CLS06??'—'}（${p.NAT06??'—'}%）<br>現況：${p.CLS_W??'—'}（${p.NAT_W??'—'}%）<br>${p['變化']||''}`);
  const col=p=>mode==='變化'?(VC[p['變化']]||'#cfd4d8'):(NC[mode==='2006'?p.CLS06:p.CLS_W]||'#cfd4d8');
@@ -1238,12 +1246,12 @@ M.m20={init(){const map=this.map=base('m20');
   '核心區':L.geoJSON({type:'FeatureCollection',features:D.node.features.filter(f=>f.properties.N_TYPE==='核心區')},{style:{color:'#2e7d4a',weight:1,fillColor:'#7fb98a',fillOpacity:.5},interactive:false}),
   '坡地災害潛勢':L.geoJSON(D.slope,{style:{color:'#8b5a2b',weight:.6,fillColor:'#c08a4a',fillOpacity:.45},interactive:false}),
   '淹水 ≥ 0.5 m':L.geoJSON(D.flood,{style:{color:'#1f5fa0',weight:1,fillColor:'#2f7fc0',fillOpacity:.85},onEachFeature:(f,l)=>tip(l,'24 小時 650 mm 淹水 ≥ 0.5 m')}),
-  '灌排渠道':L.geoJSON(D.canal,{style:{color:'#f08a00',weight:2},interactive:false})};
+  '灌排渠道':L.geoJSON(D.canal,{style:{color:'#5b6b78',weight:2},interactive:false})};
  toggles('m20',map,Ly);
  document.getElementById('m20c').innerHTML+='<b>跳到</b><br><button id="m20g">夏田里</button>';
  document.getElementById('m20c').querySelectorAll('input').forEach(x=>x.onchange=()=>{x.checked?Ly[x.dataset.k].addTo(map):map.removeLayer(Ly[x.dataset.k])});
  m20g.onclick=e=>{e.stopPropagation();map.flyToBounds(L.geoJSON(D.flood).getBounds().pad(.3),{maxZoom:15,duration:1})};
- legend('m20',[['#d6e8a8','農地'],['#7fb98a','核心區'],['#c08a4a','坡地災害潛勢'],['#2f7fc0','淹水 ≥ 0.5 m'],['#f08a00','公告灌排渠道','line']])}};
+ legend('m20',[['#d6e8a8','農地'],['#7fb98a','核心區'],['#c08a4a','坡地災害潛勢'],['#2f7fc0','淹水 ≥ 0.5 m'],['#5b6b78','公告灌排渠道','line']])}};
 M.m30={init(){const map=this.map=baseC('m30');
  const AC={'綠廊維護':'#2e8b3e','綠廊強化':'#9cc94f','綠廊修補':'#d0342c'};
  const Ly={'保全區':L.geoJSON(D.keep,{style:{stroke:false,fillColor:'#5aa469',fillOpacity:.45},interactive:false}),
@@ -1251,9 +1259,9 @@ M.m30={init(){const map=this.map=baseC('m30');
   '串連軸線':L.geoJSON(D.unit,{style:f=>{const c=AC[f.properties['串連軸線']]||'#cfd4d8';return {color:c,weight:.6,fillColor:c,fillOpacity:.9}},onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER}｜${f.properties['串連軸線']||'河道'}`)}),
   '工業緊貼河段':L.geoJSON(D.indus,{style:{color:'#5d4037',weight:2,fillColor:'#8d6e63',fillOpacity:.9},onEachFeature:(f,l)=>tip(l,'工業緊貼河段｜'+f.properties.RIVER)}),
   '河川生態廊道':L.geoJSON(D.rcor,{style:{color:'#145a32',weight:2.5},interactive:false}),
-  '跨河串連節點':L.geoJSON(D.xnode,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#fff',weight:1.2,fillColor:'#f08a00',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,'跨河串連節點｜'+f.properties.RIVER)})};
+  '跨河串連節點':L.geoJSON(D.xnode,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#fff',weight:1.2,fillColor:'#2f6fb5',fillOpacity:1}),onEachFeature:(f,l)=>tip(l,'跨河串連節點｜'+f.properties.RIVER)})};
  toggles('m30',map,Ly);
- legend('m30',[['#5aa469','保全區 1,823 ha'],['#b9a3e3','示範流域：頭汴坑溪'],['#2e8b3e','綠廊維護'],['#9cc94f','綠廊強化'],['#d0342c','綠廊修補（126 單元）'],['#8d6e63','工業緊貼河段 11 處'],['#f08a00','跨河串連節點 48 處','dot']])}};
+ legend('m30',[['#5aa469','保全區 1,823 ha'],['#b9a3e3','示範流域：頭汴坑溪'],['#2e8b3e','綠廊維護'],['#9cc94f','綠廊強化'],['#d0342c','綠廊修補（126 單元）'],['#8d6e63','工業緊貼河段 11 處'],['#2f6fb5','跨河串連節點 48 處','dot']])}};
 
 // A: 河岸連續性 + 門檻滑桿
 M.mapA={init(){const map=this.map=base('mapA');let hi=60,lo=30;
@@ -1293,8 +1301,18 @@ M.mapB={init(){const map=this.map=base('mapB');
  g3.onclick=()=>map.flyToBounds(tb,{padding:[20,20],duration:1.2});
  document.getElementById('mapBl').innerHTML='<i style="background:#2f7d32"></i>森林 <i style="background:#b9d77a"></i>農地 <i style="background:#e0409a"></i>公園<br><i style="background:#3a86c8"></i>藍帶 <i style="background:#d0342c"></i>河岸斷裂 <i style="background:#7b3fa0"></i>廊道（虛線＝有斷點）'}};
 // C: 村里 指標切換
+M.mIss={init(){const map=this.map=base('mIss');
+ const g1='#2e7d4a',g2='#c27c0e',g3='#2f6fb5';
+ L.geoJSON(D.town,{style:{color:'#9aa3aa',weight:1,fill:false},interactive:false}).addTo(map);
+ toggles('mIss',map,{
+  '課題二　補綠優先里（D 類）':L.geoJSON(D.vill,{filter:f=>/^D/.test(f.properties.BG_TYPE),style:{color:g2,weight:1,fillColor:g2,fillOpacity:.45},onEachFeature:(f,l)=>tip(l,`${f.properties.TOWNNAME}${f.properties.VILLNAME}｜補綠優先`)}),
+  '課題一　核心區':L.geoJSON(D.node,{filter:f=>f.properties.N_TYPE==='核心區',style:{color:g1,weight:1,fillColor:g1,fillOpacity:.3},interactive:false}),
+  '課題一　可建築分區內綠帶':L.geoJSON(D.gbuild,{style:{color:g1,weight:2,fillColor:g1,fillOpacity:.95},onEachFeature:(f,l)=>tip(l,`${f.properties.G_TYPE}｜${f.properties.ZONE}`)}),
+  '課題三　斷裂河岸段':L.geoJSON(D.seg,{filter:f=>f.properties.CONT==='斷裂',style:{color:g3,weight:5,opacity:.95},onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER}｜斷裂段`)}),
+  '課題三　自然→人工斷點':L.geoJSON(D.brk,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:7,color:'#fff',weight:1.5,fillColor:g3,fillOpacity:1}),onEachFeature:(f,l)=>tip(l,`${f.properties.RIVER}｜自然→人工斷點`)})});
+ legend('mIss',[[g1,'課題一　保全：核心區與可建築分區內綠帶'],[g2,'課題二　補綠：D 類里'],[g3,'課題三　串連：斷裂河岸與斷點','line']])}};
 M.mapC={init(){const map=this.map=base('mapC');
- const TY={'A':'#1f7a3a','B':'#8cc084','C':'#5b9bd5','D':'#e8743b'};
+ const TY={'A':'#1f7a3a','B':'#8cc084','C':'#9aa3aa','D':'#e8743b'};
  const bins={GREEN_R:[[5,'#f3f7e9','< 5%'],[20,'#c8e2a8','5–20%'],[40,'#8cc56d','20–40%'],[60,'#4f9a45','40–60%'],[1e9,'#1f6b30','≥ 60%']],
   PARK_PC:[[1e-9,'#67000d','0'],[1,'#b81d21','< 1 m²'],[3,'#ef5a3c','1–3 m²'],[6,'#fc9c7d','3–6 m²'],[10,'#fdd3bf','6–10 m²'],[1e9,'#fff1e8','≥ 10 m²']]};
  let mode='BG_TYPE';
